@@ -1,0 +1,823 @@
+{
+  "examples": {
+    "81-C": {
+      "certificate": "no conclusion",
+      "edges": 14,
+      "hub_core_edges": [],
+      "hubs": [
+        6,
+        8
+      ],
+      "n": 9,
+      "rank": null,
+      "toll_counts": [
+        1,
+        0
+      ]
+    },
+    "81-D": {
+      "certificate": "no conclusion",
+      "edges": 14,
+      "hub_core_edges": [],
+      "hubs": [
+        6,
+        8
+      ],
+      "n": 9,
+      "rank": null,
+      "toll_counts": [
+        1,
+        0
+      ]
+    },
+    "84-seven-added-to-book": {
+      "certificate": "no conclusion",
+      "edges": 20,
+      "hub_core_edges": [],
+      "hubs": [
+        0
+      ],
+      "n": 12,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "88-relay-2": {
+      "certificate": "no conclusion",
+      "edges": 71,
+      "hub_core_edges": [],
+      "hubs": [
+        0
+      ],
+      "n": 40,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "92-cycle-12": {
+      "certificate": "linear",
+      "edges": 84,
+      "hub_core_edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          55
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          30
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          35,
+          40
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          45,
+          50
+        ],
+        [
+          50,
+          55
+        ]
+      ],
+      "hubs": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55
+      ],
+      "n": 60,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "92-cycle-4": {
+      "certificate": "linear",
+      "edges": 28,
+      "hub_core_edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          15
+        ]
+      ],
+      "hubs": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "n": 20,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "92-cycle-5": {
+      "certificate": "linear",
+      "edges": 35,
+      "hub_core_edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          15,
+          20
+        ]
+      ],
+      "hubs": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "n": 25,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "T10": {
+      "certificate": "upper exponent 12/11",
+      "edges": 30,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "n": 21,
+      "rank": 5,
+      "toll_counts": [
+        8,
+        6,
+        4,
+        2,
+        0
+      ]
+    },
+    "T11": {
+      "certificate": "upper exponent 12/11",
+      "edges": 33,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "n": 23,
+      "rank": 5,
+      "toll_counts": [
+        9,
+        7,
+        5,
+        3,
+        1,
+        0
+      ]
+    },
+    "T11+T11+T11": {
+      "certificate": "upper exponent 14/13",
+      "edges": 99,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66
+      ],
+      "n": 69,
+      "rank": 6,
+      "toll_counts": [
+        27,
+        21,
+        15,
+        9,
+        3,
+        0
+      ]
+    },
+    "T12": {
+      "certificate": "upper exponent 14/13",
+      "edges": 36,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "n": 25,
+      "rank": 6,
+      "toll_counts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        0
+      ]
+    },
+    "T13": {
+      "certificate": "upper exponent 14/13",
+      "edges": 39,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "n": 27,
+      "rank": 6,
+      "toll_counts": [
+        11,
+        9,
+        7,
+        5,
+        3,
+        1,
+        0
+      ]
+    },
+    "T3": {
+      "certificate": "no conclusion",
+      "edges": 9,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4
+      ],
+      "n": 7,
+      "rank": null,
+      "toll_counts": [
+        1,
+        0
+      ]
+    },
+    "T3+T3": {
+      "certificate": "upper exponent 6/5",
+      "edges": 18,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        9,
+        11
+      ],
+      "n": 14,
+      "rank": 2,
+      "toll_counts": [
+        2,
+        0
+      ]
+    },
+    "T4": {
+      "certificate": "upper exponent 6/5",
+      "edges": 12,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6
+      ],
+      "n": 9,
+      "rank": 2,
+      "toll_counts": [
+        2,
+        0
+      ]
+    },
+    "T5": {
+      "certificate": "upper exponent 6/5",
+      "edges": 15,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "n": 11,
+      "rank": 2,
+      "toll_counts": [
+        3,
+        1,
+        0
+      ]
+    },
+    "T5+T5": {
+      "certificate": "upper exponent 8/7",
+      "edges": 30,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        13,
+        15,
+        17,
+        19
+      ],
+      "n": 22,
+      "rank": 3,
+      "toll_counts": [
+        6,
+        2,
+        0
+      ]
+    },
+    "T6": {
+      "certificate": "upper exponent 8/7",
+      "edges": 18,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "n": 13,
+      "rank": 3,
+      "toll_counts": [
+        4,
+        2,
+        0
+      ]
+    },
+    "T7": {
+      "certificate": "upper exponent 8/7",
+      "edges": 21,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "n": 15,
+      "rank": 3,
+      "toll_counts": [
+        5,
+        3,
+        1,
+        0
+      ]
+    },
+    "T7+T7": {
+      "certificate": "upper exponent 10/9",
+      "edges": 42,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ],
+      "n": 30,
+      "rank": 4,
+      "toll_counts": [
+        10,
+        6,
+        2,
+        0
+      ]
+    },
+    "T8": {
+      "certificate": "upper exponent 10/9",
+      "edges": 24,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "n": 17,
+      "rank": 4,
+      "toll_counts": [
+        6,
+        4,
+        2,
+        0
+      ]
+    },
+    "T8+T9+T3": {
+      "certificate": "upper exponent 10/9",
+      "edges": 60,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        38,
+        40
+      ],
+      "n": 43,
+      "rank": 4,
+      "toll_counts": [
+        14,
+        9,
+        5,
+        1,
+        0
+      ]
+    },
+    "T9": {
+      "certificate": "upper exponent 10/9",
+      "edges": 27,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "n": 19,
+      "rank": 4,
+      "toll_counts": [
+        7,
+        5,
+        3,
+        1,
+        0
+      ]
+    },
+    "T9+T9": {
+      "certificate": "upper exponent 12/11",
+      "edges": 54,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35
+      ],
+      "n": 38,
+      "rank": 5,
+      "toll_counts": [
+        14,
+        10,
+        6,
+        2,
+        0
+      ]
+    },
+    "cone over P7": {
+      "certificate": "no conclusion",
+      "edges": 13,
+      "hub_core_edges": [],
+      "hubs": [
+        0
+      ],
+      "n": 8,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "diamond": {
+      "certificate": "no conclusion",
+      "edges": 5,
+      "hub_core_edges": [],
+      "hubs": [],
+      "n": 4,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "loose 3": {
+      "certificate": "no conclusion",
+      "edges": 9,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4
+      ],
+      "n": 7,
+      "rank": null,
+      "toll_counts": [
+        1,
+        0
+      ]
+    },
+    "loose 4": {
+      "certificate": "upper exponent 6/5",
+      "edges": 12,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6
+      ],
+      "n": 9,
+      "rank": 2,
+      "toll_counts": [
+        2,
+        0
+      ]
+    },
+    "loose 5": {
+      "certificate": "upper exponent 6/5",
+      "edges": 15,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "n": 11,
+      "rank": 2,
+      "toll_counts": [
+        3,
+        1,
+        0
+      ]
+    },
+    "loose 6": {
+      "certificate": "upper exponent 8/7",
+      "edges": 18,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "n": 13,
+      "rank": 3,
+      "toll_counts": [
+        4,
+        2,
+        0
+      ]
+    },
+    "square of P6": {
+      "certificate": "no conclusion",
+      "edges": 9,
+      "hub_core_edges": [],
+      "hubs": [
+        2,
+        3
+      ],
+      "n": 6,
+      "rank": null,
+      "toll_counts": [
+        1,
+        0
+      ]
+    },
+    "three diamonds": {
+      "certificate": "no conclusion",
+      "edges": 17,
+      "hub_core_edges": [],
+      "hubs": [],
+      "n": 12,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "three linked books": {
+      "certificate": "no conclusion",
+      "edges": 18,
+      "hub_core_edges": [],
+      "hubs": [
+        0
+      ],
+      "n": 11,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "three poles with extra pages": {
+      "certificate": "no conclusion",
+      "edges": 12,
+      "hub_core_edges": [],
+      "hubs": [],
+      "n": 8,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "three-page book": {
+      "certificate": "no conclusion",
+      "edges": 7,
+      "hub_core_edges": [],
+      "hubs": [],
+      "n": 5,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    },
+    "triangle with three attached triangles": {
+      "certificate": "linear",
+      "edges": 12,
+      "hub_core_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "hubs": [
+        0,
+        1,
+        2
+      ],
+      "n": 9,
+      "rank": "persistent",
+      "toll_counts": [
+        3
+      ]
+    },
+    "two D8": {
+      "certificate": "no conclusion",
+      "edges": 20,
+      "hub_core_edges": [],
+      "hubs": [
+        0,
+        8
+      ],
+      "n": 16,
+      "rank": null,
+      "toll_counts": [
+        0
+      ]
+    }
+  },
+  "tests": 3638
+}

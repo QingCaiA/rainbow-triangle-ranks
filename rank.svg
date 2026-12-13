@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1080 490">
+<title id="title">A global colour constraint on loose triangle chains</title>
+<desc id="desc">After two simultaneous leaf removals, a seven-triangle chain has one surviving edge, an eight-triangle chain has two, and two disjoint seven-triangle chains also have two in total.</desc>
+<rect width="1080" height="490" rx="15" fill="#f4f7fb"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#122b49">
+<text x="40" y="48" font-size="27" font-weight="650">Two rounds of leaf removal</text>
+<text x="40" y="79" font-size="18">Each surviving edge would use the same colour j in the r = 4 construction.</text>
+<path d="M40 96H1040M40 210H1040M40 322H1040" stroke="#c1d0e2"/>
+
+<text x="40" y="162" font-size="25" font-weight="600" fill="#122b49">T7</text>
+<path d="M150 178l40.0 -45.599999999999994L230 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M230 178l40.0 -45.599999999999994L310 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M310 178l40.0 -45.599999999999994L390 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M390 178l40.0 -45.599999999999994L470 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M470 178l40.0 -45.599999999999994L550 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M550 178l40.0 -45.599999999999994L630 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M630 178l40.0 -45.599999999999994L710 178Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M230 178h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M310 178h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M390 178h80" stroke="#bc402a" stroke-width="8"/>
+<path d="M470 178h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M550 178h80" stroke="#5e87a7" stroke-width="4"/>
+<circle cx="150" cy="178" r="5.3" fill="#8799b0"/>
+<circle cx="230" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="310" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="390" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="470" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="550" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="630" cy="178" r="5.3" fill="#183c60"/>
+<circle cx="710" cy="178" r="5.3" fill="#8799b0"/>
+<text x="40" y="274" font-size="25" font-weight="600" fill="#122b49">T8</text>
+<path d="M150 290l40.0 -45.599999999999994L230 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M230 290l40.0 -45.599999999999994L310 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M310 290l40.0 -45.599999999999994L390 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M390 290l40.0 -45.599999999999994L470 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M470 290l40.0 -45.599999999999994L550 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M550 290l40.0 -45.599999999999994L630 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M630 290l40.0 -45.599999999999994L710 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M710 290l40.0 -45.599999999999994L790 290Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M230 290h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M310 290h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M390 290h80" stroke="#bc402a" stroke-width="8"/>
+<path d="M470 290h80" stroke="#bc402a" stroke-width="8"/>
+<path d="M550 290h80" stroke="#5e87a7" stroke-width="4"/>
+<path d="M630 290h80" stroke="#5e87a7" stroke-width="4"/>
+<circle cx="150" cy="290" r="5.3" fill="#8799b0"/>
+<circle cx="230" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="310" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="390" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="470" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="550" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="630" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="710" cy="290" r="5.3" fill="#183c60"/>
+<circle cx="790" cy="290" r="5.3" fill="#8799b0"/>
+<text x="40" y="395" font-size="24" font-weight="600" fill="#122b49">2 × T7</text>
+<path d="M150 402l22.0 -25.08L194 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M194 402l22.0 -25.08L238 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M238 402l22.0 -25.08L282 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M282 402l22.0 -25.08L326 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M326 402l22.0 -25.08L370 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M370 402l22.0 -25.08L414 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M414 402l22.0 -25.08L458 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M194 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M238 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M282 402h44" stroke="#bc402a" stroke-width="8"/>
+<path d="M326 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M370 402h44" stroke="#5e87a7" stroke-width="4"/>
+<circle cx="150" cy="402" r="5.3" fill="#8799b0"/>
+<circle cx="194" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="238" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="282" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="326" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="370" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="414" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="458" cy="402" r="5.3" fill="#8799b0"/>
+<path d="M482 402l22.0 -25.08L526 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M526 402l22.0 -25.08L570 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M570 402l22.0 -25.08L614 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M614 402l22.0 -25.08L658 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M658 402l22.0 -25.08L702 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M702 402l22.0 -25.08L746 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M746 402l22.0 -25.08L790 402Z" stroke="#8799b0" stroke-width="2.2" fill="#e6eef7" stroke-linejoin="round"/>
+<path d="M526 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M570 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M614 402h44" stroke="#bc402a" stroke-width="8"/>
+<path d="M658 402h44" stroke="#5e87a7" stroke-width="4"/>
+<path d="M702 402h44" stroke="#5e87a7" stroke-width="4"/>
+<circle cx="482" cy="402" r="5.3" fill="#8799b0"/>
+<circle cx="526" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="570" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="614" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="658" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="702" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="746" cy="402" r="5.3" fill="#183c60"/>
+<circle cx="790" cy="402" r="5.3" fill="#8799b0"/>
+<text x="840" y="156" font-size="20" font-weight="650" fill="#122b49">1 surviving edge</text>
+<text x="840" y="185" font-size="18" font-weight="500" fill="#3e5068">No conflict here</text>
+<text x="840" y="268" font-size="20" font-weight="650" fill="#122b49">2 surviving edges</text>
+<text x="840" y="297" font-size="18" font-weight="500" fill="#9c301a">Conflict</text>
+<text x="840" y="380" font-size="20" font-weight="650" fill="#122b49">2 surviving edges</text>
+<text x="840" y="409" font-size="18" font-weight="500" fill="#9c301a">Global conflict</text>
+<circle cx="48" cy="456" r="6" fill="#183c60"/><path d="M260 456h42" stroke="#5e87a7" stroke-width="4"/><path d="M540 456h42" stroke="#bc402a" stroke-width="8"/>
+<text x="65" y="462" font-size="17" font-weight="500" fill="#122b49">Triangle junction</text>
+<text x="312" y="462" font-size="17" font-weight="500" fill="#122b49">Removed edge</text>
+<text x="592" y="462" font-size="17" font-weight="500" fill="#122b49">Surviving edge</text>
+</g></svg>
