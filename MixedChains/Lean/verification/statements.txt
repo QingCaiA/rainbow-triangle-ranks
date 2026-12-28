@@ -1,0 +1,312 @@
+def Rainbow.ChainRate.loose : ℕ → ℕ → ℕ → Prop :=
+fun (m x y : ℕ) => x ≠ y ∧ ∃ i < m, 2 * i ≤ x ∧ x ≤ 2 * i + 2 ∧ 2 * i ≤ y ∧ y ≤ 2 * i + 2
+def Rainbow.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i
+def Rainbow.Loose.Row : {k n : ℕ} → (Fin n → Fin n → Fin k) → ℕ → Finset (Fin n) → Finset (Fin k) → Prop :=
+fun {k n : ℕ} (c : Fin n → Fin n → Fin k) (l : ℕ) (T : Finset (Fin n)) (P : Finset (Fin k)) =>
+  ∃ (u : ℕ → Fin n),
+    (∀ i ∈ Finset.range (2 * l + 1), u i ∈ T) ∧
+      Set.InjOn u ↑(Finset.range (2 * l + 1)) ∧
+        (∀ (i j : ℕ), Rainbow.ChainRate.loose l i j → c (u i) (u j) ∈ P) ∧
+          ∀ a ∈ Finset.range (2 * l + 1),
+            ∀ b ∈ Finset.range (2 * l + 1),
+              Rainbow.ChainRate.loose l a b →
+                ∀ v ∈ Finset.range (2 * l + 1),
+                  ∀ w ∈ Finset.range (2 * l + 1),
+                    Rainbow.ChainRate.loose l v w → c (u a) (u b) = c (u v) (u w) → a = v ∧ b = w ∨ a = w ∧ b = v
+inductive Rainbow.Loose.Batch : {k n : ℕ} →
+  (Fin n → Fin n → Fin k) → (ℕ → ℕ) → ℕ → Finset (Fin n) → Finset (Fin k) → Prop
+number of parameters: 4
+constructors:
+Rainbow.Loose.Batch.nil : ∀ {k n : ℕ} {c : Fin n → Fin n → Fin k} {L : ℕ → ℕ}, Rainbow.Loose.Batch c L 0 ∅ ∅
+Rainbow.Loose.Batch.add : ∀ {k n : ℕ} {c : Fin n → Fin n → Fin k} {L : ℕ → ℕ} {i : ℕ} {T U : Finset (Fin n)}
+  {P Q : Finset (Fin k)},
+  Rainbow.Loose.Batch c L i T P →
+    Rainbow.Loose.Row c (L i) U Q → Disjoint T U → Disjoint P Q → Rainbow.Loose.Batch c L (i + 1) (T ∪ U) (P ∪ Q)
+def Rainbow.Loose.Has : {k n : ℕ} → (Fin n → Fin n → Fin k) → Finset (Fin n) → Finset (Fin k) → (ℕ → ℕ) → ℕ → Prop :=
+fun {k n : ℕ} (c : Fin n → Fin n → Fin k) (S : Finset (Fin n)) (F : Finset (Fin k)) (L : ℕ → ℕ) (m : ℕ) =>
+  ∃ (T : Finset (Fin n)) (P : Finset (Fin k)), Rainbow.Loose.Batch c L m T P ∧ T ⊆ S ∧ Disjoint P F
+def Rainbow.Loose.Works : (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun (L : ℕ → ℕ) (m k t f N : ℕ) =>
+  ∀ n ≥ N,
+    ∀ (e : Fin k → ℕ),
+      ∑ i : Fin k, e i = n.choose 2 →
+        ∃ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches e c ∧
+            ∃ (S : Finset (Fin n)) (F : Finset (Fin k)), n - S.card ≤ t ∧ F.card ≤ f ∧ ¬Rainbow.Loose.Has c S F L m
+def Rainbow.Loose.G : (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun (L : ℕ → ℕ) (m k t f : ℕ) => sInf {N : ℕ | Rainbow.Loose.Works L m k t f N}
+def Rainbow.Loose.dep : ℕ → ℕ :=
+fun (l : ℕ) => (l + 1) / 2
+def Rainbow.Loose.Profile : ℕ → (ℕ → ℕ) → ℕ → ℕ → Prop :=
+fun (r : ℕ) (L : ℕ → ℕ) (m f : ℕ) =>
+  2 ≤ r ∧
+    1 ≤ m ∧
+      (∀ i < m, 3 ≤ L i) ∧
+        (∀ (i j : ℕ), i ≤ j → j < m → L j ≤ L i) ∧
+          (∀ i < m, Rainbow.Loose.dep (L i) ≤ r ∨ i = 0 ∧ f = 0 ∧ L 0 = 2 * r + 1) ∧
+            (2 * r ≤ L 0 ∨ ∃ i < m, r = Rainbow.Loose.dep (L i) ∧ 1 ≤ f + i)
+def Rainbow.Loose.Fits : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun (r : ℕ) (L : ℕ → ℕ) (m f t k x C : ℕ) =>
+  C * (t + 1) * x ^ Rainbow.Loose.dep (L 0) ≤ k ∧
+    C * x ^ (2 * r + 1) ≤ k ∧
+      ∀ i < m, Rainbow.Loose.dep (L i) ≤ r → C * (f + i + 1) * x ^ (2 * Rainbow.Loose.dep (L i) + 1) ≤ k
+def Rainbow.Loose.rank : (ℕ → ℕ) → ℕ → ℕ → ℕ :=
+fun (L : ℕ → ℕ) (m f : ℕ) =>
+  if f = 0 then max (L 0 / 2) (if 2 ≤ m then Rainbow.Loose.dep (L 1) else 0) else Rainbow.Loose.dep (L 0)
+def Rainbow.Loose.stage : ℕ → ℕ → ℕ :=
+fun (l s : ℕ) => if s = 1 then l / 2 else Rainbow.Loose.dep l
+def Rainbow.Loose.capacity : ℕ → ℕ → ℕ :=
+fun (l s : ℕ) => 2 * Rainbow.Loose.stage l s + 1
+def Rainbow.Loose.tasks : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → Finset (ℕ × ℕ) :=
+fun (r : ℕ) (L : ℕ → ℕ) (m f t : ℕ) =>
+  insert (t + 1, Rainbow.Loose.dep (L 0))
+    (insert (1, 2 * r + 1)
+      (Finset.image (fun (i : ℕ) => (f + i + 1, 2 * Rainbow.Loose.dep (L i) + 1))
+        ({i ∈ Finset.range m | Rainbow.Loose.dep (L i) ≤ r})))
+def Rainbow.Loose.size : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun (r : ℕ) (L : ℕ → ℕ) (m f t k : ℕ) =>
+  ↑k * (Rainbow.Loose.tasks r L m f t).inf' ⋯ fun (p : ℕ × ℕ) => Rainbow.Loose.rootAt p.2 p.1 k
+def Rainbow.Loose.rootAt : ℕ → ℕ → ℕ → ℝ :=
+fun (d s k : ℕ) => (↑k / ↑s) ^ (↑d)⁻¹
+def Rainbow.Loose.value : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun (l s k t : ℕ) =>
+  ↑k *
+    min (Rainbow.Loose.rootAt (Rainbow.Loose.capacity l s) s k) (Rainbow.Loose.rootAt (Rainbow.Loose.dep l) (t + 1) k)
+def Rainbow.Loose.unit : ℕ → ℕ :=
+fun (r : ℕ) => Rainbow.Packing.rate r * (Rainbow.Loose.slot r + 1)
+def Rainbow.Loose.slot : ℕ → ℕ :=
+fun (r : ℕ) => (4 * r + 3) ^ 2 + 12 * (r + 1)
+def Rainbow.Loose.upperFactor : ℕ → ℕ → ℕ :=
+fun (r C : ℕ) => (8 * (r + 1) + 12) * (8 * C)
+def Rainbow.Loose.Full : {k : ℕ} → ℕ → ℕ → ℕ → (Fin k → ℕ) → Prop :=
+fun {k : ℕ} (r n x : ℕ) (e : Fin k → ℕ) =>
+  Rainbow.Packing.Strong r n x e ∧
+    ∀ (c : Fin n → Fin n → Fin k),
+      Rainbow.Matches e c →
+        ∀ (S : Finset (Fin n)),
+          Rainbow.Packing.charge r * (n - S.card) * x ^ (r + 1) ≤ k → Rainbow.Long.Inside c S (2 * r + 1)
+def Rainbow.Packing.Strong : {k : ℕ} → ℕ → ℕ → ℕ → (Fin k → ℕ) → Prop :=
+fun {k : ℕ} (r n x : ℕ) (e : Fin k → ℕ) =>
+  ∀ (c : Fin n → Fin n → Fin k),
+    Rainbow.Matches e c →
+      ∀ d ≤ r,
+        1 ≤ d →
+          ∀ (S : Finset (Fin n)) (F : Finset (Fin k)),
+            (Rainbow.Packing.charge r * (n - S.card) * x ^ d ≤ k →
+                Rainbow.Packing.charge r * (F.card + 1) * x ^ (2 * d + 1) ≤ k →
+                  k < Rainbow.Packing.charge r * (Rainbow.Packing.roots c S F d (9 * d + 4)).card * x ^ d) ∧
+              (∀ (link : Bool),
+                  Rainbow.Packing.charge r * (n - S.card) * x ^ d ≤ k →
+                    Rainbow.Packing.rate r * (F.card + 1) * x ^ Rainbow.Packing.exponent link d ≤ k →
+                      ∃ (T : Finset (Fin n)) (P : Finset (Fin k)),
+                        Rainbow.Packing.Piece c S d link T P ∧ Disjoint P F) ∧
+                ∀ (link : Bool) (m : ℕ),
+                  Rainbow.Packing.charge r * (n - S.card + 12 * (d + 1) * m) * x ^ d ≤ k →
+                    Rainbow.Packing.rate r * (F.card + 12 * (d + 1) * m) * x ^ Rainbow.Packing.exponent link d ≤ k →
+                      ∃ (T : Finset (Fin n)) (P : Finset (Fin k)), Rainbow.Packing.Pack c S d link m T P ∧ Disjoint P F
+def Rainbow.Packing.Stock : {k : ℕ} → ℕ → ℕ → ℕ → ℕ → ℕ → (Fin k → ℕ) → Prop :=
+fun {k : ℕ} (r d L R n : ℕ) (e : Fin k → ℕ) =>
+  n ≤ Rainbow.Long.scale L R (4 * d + 4) ∧
+    (∀ (i : Fin k), e i ≤ Rainbow.Packing.ceilingAt L R d) ∧
+      ∀ i ≤ d,
+        1 ≤ i →
+          ∃ (B : Finset (Fin k)),
+            B.card = (Rainbow.Long.coefficient r + 6) * Rainbow.Packing.bulk L R d ∧
+              ∀ l ∈ B, e l = Rainbow.Long.amount L R d i
+inductive Rainbow.Long.Run.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → ℕ → V → V → Finset V → Finset C → Prop
+number of parameters: 6
+constructors:
+Rainbow.Long.Run.nil : ∀ {V : Type u_1} {C : Type u_2} [inst : DecidableEq V] [inst_1 : DecidableEq C] {c : V → V → C}
+  {S : Finset V} {u : V}, u ∈ S → Rainbow.Long.Run c S 0 u u {u} ∅
+Rainbow.Long.Run.step : ∀ {V : Type u_1} {C : Type u_2} [inst : DecidableEq V] [inst_1 : DecidableEq C] {c : V → V → C}
+  {S : Finset V} {n : ℕ} {u v x w : V} {T : Finset V} {P : Finset C},
+  u ∈ S →
+    Rainbow.Blade c S u (v, x) →
+      Rainbow.Long.Run c S n v w T P →
+        u ∉ T →
+          x ∉ T →
+            Disjoint (Rainbow.Long.ink c u v x) P →
+              Rainbow.Long.Run c S (n + 1) u w (insert u (insert x T)) (Rainbow.Long.ink c u v x ∪ P)
+inductive Rainbow.Packing.Piece.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → ℕ → Bool → Finset V → Finset C → Prop
+number of parameters: 7
+constructors:
+Rainbow.Packing.Piece.one : ∀ {V : Type u_1} {C : Type u_2} [inst : DecidableEq V] [inst_1 : DecidableEq C]
+  {c : V → V → C} {S : Finset V} {d : ℕ} {v : V} {T : Finset V} {P : Finset C},
+  Rainbow.Packing.Twin c S d v T P → Rainbow.Packing.Piece c S d false T P
+Rainbow.Packing.Piece.two : ∀ {V : Type u_1} {C : Type u_2} [inst : DecidableEq V] [inst_1 : DecidableEq C]
+  {c : V → V → C} {S : Finset V} {d : ℕ} {v w : V} {T Y : Finset V} {P Q : Finset C},
+  Rainbow.Packing.Twin c S d v T P →
+    Rainbow.Packing.Twin c S d w Y Q →
+      Disjoint T Y →
+        Disjoint P Q → c v w ∉ P → c v w ∉ Q → Rainbow.Packing.Piece c S d true (T ∪ Y) (insert (c v w) (P ∪ Q))
+def Rainbow.Packing.Twin.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → ℕ → V → Finset V → Finset C → Prop :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (d : ℕ) (v : V)
+    (T : Finset V) (P : Finset C) =>
+  ∃ (x : V) (y : V) (A : Finset V) (B : Finset V) (I : Finset C) (J : Finset C),
+    Rainbow.Long.Run c S d v x A I ∧
+      Rainbow.Long.Run c S d v y B J ∧ (∀ z ∈ A, z ∈ B → z = v) ∧ Disjoint I J ∧ T = A ∪ B ∧ P = I ∪ J
+Rainbow.Loose.cover {k n x m d : ℕ} (hd : 2 ≤ d) (xp : 1 ≤ x) (small : x ^ d ≤ k) (hn : (8 * d + 12) * k * x ≤ n)
+  (tm : 1 ≤ m) (enough : k ≤ m * x ^ (2 * d + 1)) (e : Fin k → ℕ) (he : ∑ j : Fin k, e j = n.choose 2) :
+  ∃ (c : Fin n → Fin n → Fin k),
+    Rainbow.Matches e c ∧
+      ∃ (F : Finset (Fin k)),
+        F.card ≤ m ∧
+          ∀ (l : ℕ),
+            2 * d ≤ l + 1 → ∀ (T : Finset (Fin n)) (P : Finset (Fin k)), Rainbow.Loose.Row c l T P → ¬Disjoint P F
+Rainbow.Loose.sizeAt {k n r x d : ℕ} (le : d ≤ r + 1) (hn : (8 * (r + 1) + 12) * k * x ≤ n) : (8 * d + 12) * k * x ≤ n
+Rainbow.Loose.prefixStop {k r x i m t f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (xp : 1 ≤ x)
+  (small : x ^ (r + 1) ≤ k) (im : i < m) (dr : Rainbow.Loose.dep (L i) ≤ r) (pos : 1 ≤ f + i)
+  (enough : k ≤ (f + i) * x ^ (2 * Rainbow.Loose.dep (L i) + 1)) :
+  Rainbow.Loose.Works L m k t f ((8 * (r + 1) + 12) * k * x)
+Rainbow.Loose.topStop {k r x m t f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (xp : 1 ≤ x)
+  (small : x ^ (r + 1) ≤ k) (enough : k ≤ x ^ (2 * r + 1)) : Rainbow.Loose.Works L m k t f ((8 * (r + 1) + 12) * k * x)
+Rainbow.Loose.depthTop {r m f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) :
+  2 ≤ Rainbow.Loose.dep (L 0) ∧ Rainbow.Loose.dep (L 0) ≤ r + 1
+Rainbow.Loose.cutStop {k r x m t f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (xp : 1 ≤ x)
+  (small : x ^ (r + 1) ≤ k) (enough : 2 * k ≤ t * x ^ Rainbow.Loose.dep (L 0)) :
+  Rainbow.Loose.Works L m k t f ((8 * (r + 1) + 12) * k * x)
+Rainbow.Loose.block {k r x m t f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (xp : 1 ≤ x)
+  (small : x ^ (r + 1) ≤ k) (high : ¬Rainbow.Loose.Fits r L m f t (4 * k) x 1) :
+  Rainbow.Loose.Works L m k t f ((8 * (r + 1) + 12) * k * x)
+Rainbow.Loose.centre {k n r m z : ℕ} {Y : Finset (Fin n)} {c : Fin n → Fin n → Fin k} {j : Fin k} {p q : Fin n → Fin k}
+  {a : Fin n → ℕ} {w : ℕ → ℕ} (h : Rainbow.Cascade.Bands c Finset.univ Y w (w z) a j q p) (mono : Monotone w)
+  (hr : 2 ≤ r) (all : ∀ y ∈ Y, a y < w (z + (r - 2))) (hm : 2 * r ≤ m + 1) (T : Finset (Fin n)) (P : Finset (Fin k)) :
+  Rainbow.Loose.Row c m T P → j ∈ P
+Rainbow.Loose.centrePeak {k n r x : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x) (fit : x ^ r ≤ k) (hn : (8 * r + 12) * k * x ≤ n)
+  (e : Rainbow.Cuts.Money k) (sum : ∑ i : Fin k, e i = n.choose 2) (j : Fin k)
+  (pay : 4 * k ^ 2 ≤ e j * x ^ (2 * r - 1)) :
+  ∃ (c : Fin n → Fin n → Fin k),
+    Rainbow.Matches e c ∧
+      ∀ (m : ℕ), 2 * r ≤ m + 1 → ∀ (T : Finset (Fin n)) (P : Finset (Fin k)), Rainbow.Loose.Row c m T P → j ∈ P
+Rainbow.Loose.funds (r : ℕ) :
+  1 ≤ Rainbow.Packing.charge r ∧
+    Rainbow.Packing.charge r ≤ Rainbow.Packing.rate r ∧
+      Rainbow.Packing.startCost r ≤ Rainbow.Loose.unit r ∧ 1 ≤ Rainbow.Loose.unit r
+Rainbow.Loose.nextRow {k n x i t f C d R : ℕ} {c : Fin n → Fin n → Fin k} {e : Fin k → ℕ} {S : Finset (Fin n)}
+  {F : Finset (Fin k)} (full : Rainbow.Loose.Full R n x e) (mt : Rainbow.Matches e c) (xp : 1 ≤ x)
+  (money : Rainbow.Loose.unit R ≤ C) (dr : d ≤ R) (pd : 1 ≤ d) (del : n - S.card ≤ t + Rainbow.Loose.slot R * i)
+  (col : F.card ≤ f + Rainbow.Loose.slot R * i) (area : C * (t + 1) * x ^ d ≤ k)
+  (price : C * (f + i + 1) * x ^ (2 * d + 1) ≤ k) (l : ℕ) :
+  l ≤ 2 * d →
+    ∃ (T : Finset (Fin n)) (P : Finset (Fin k)),
+      Rainbow.Loose.Row c l T P ∧ T ⊆ S ∧ Disjoint P F ∧ T.card ≤ Rainbow.Loose.slot R ∧ P.card ≤ Rainbow.Loose.slot R
+Rainbow.Loose.afterDrop {a b n u v : ℕ} (h : n - a ≤ u) (q : b ≤ v) : n - (a - b) ≤ u + v
+Rainbow.Loose.assemble {k n r x m t f C R : ℕ} {L : ℕ → ℕ} {c : Fin n → Fin n → Fin k} {e : Fin k → ℕ}
+  {S : Finset (Fin n)} {F : Finset (Fin k)} (full : Rainbow.Loose.Full R n x e) (mt : Rainbow.Matches e c) (xp : 1 ≤ x)
+  (money : Rainbow.Loose.unit R ≤ C) (rr : r ≤ R) (room : C * x ^ (2 * R + 1) ≤ k)
+  (prof : Rainbow.Loose.Profile r L m f) (fit : Rainbow.Loose.Fits r L m f t k x C) (del : n - S.card ≤ t)
+  (col : F.card ≤ f) : Rainbow.Loose.Has c S F L m
+Rainbow.Loose.common {k n x C R : ℕ} (hr : 2 ≤ R) (xp : 1 ≤ x) (money : Rainbow.Loose.unit R ≤ C)
+  (room : C * x ^ (2 * R + 1) ≤ k) (lo : 20 * k ≤ n) (hi : n ≤ Rainbow.Packing.space R * k * x) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches e c →
+            ∀ r ≤ R,
+              ∀ (L : ℕ → ℕ) (m f t : ℕ),
+                Rainbow.Loose.Profile r L m f →
+                  Rainbow.Loose.Fits r L m f t k x C →
+                    ∀ (S : Finset (Fin n)) (F : Finset (Fin k)),
+                      n - S.card ≤ t → F.card ≤ f → Rainbow.Loose.Has c S F L m
+Rainbow.Loose.Row.inside {k n l : ℕ} {c : Fin n → Fin n → Fin k} {T S : Finset (Fin n)} {P : Finset (Fin k)}
+  (row : Rainbow.Loose.Row c l T P) (sub : T ⊆ S) : Rainbow.Long.Inside c S l
+Rainbow.Loose.Row.change {k n l : ℕ} {c : Fin n → Fin n → Fin k} {T : Finset (Fin n)} {P : Finset (Fin k)}
+  {b : Fin n → Fin n → Fin k} (row : Rainbow.Loose.Row c l T P) (same : ∀ (x y : Fin n), c x y ∈ P → b x y = c x y) :
+  Rainbow.Loose.Row b l T P
+Rainbow.Loose.Batch.first {k n m : ℕ} {c : Fin n → Fin n → Fin k} {T S : Finset (Fin n)} {P : Finset (Fin k)}
+  {L : ℕ → ℕ} (h : Rainbow.Loose.Batch c L m T P) (mp : 1 ≤ m) (sub : T ⊆ S) : Rainbow.Long.Inside c S (L 0)
+Rainbow.Loose.Batch.prefix {k n m i : ℕ} {c : Fin n → Fin n → Fin k} {T : Finset (Fin n)} {P : Finset (Fin k)}
+  {L : ℕ → ℕ} (h : Rainbow.Loose.Batch c L m T P) (le : i ≤ m) :
+  ∃ (U : Finset (Fin n)) (Q : Finset (Fin k)), Rainbow.Loose.Batch c L i U Q ∧ U ⊆ T ∧ Q ⊆ P
+Rainbow.Loose.Batch.hit {k n m : ℕ} {c : Fin n → Fin n → Fin k} {T : Finset (Fin n)} {P F : Finset (Fin k)} {L : ℕ → ℕ}
+  (h : Rainbow.Loose.Batch c L m T P)
+  (meet : ∀ i < m, ∀ (U : Finset (Fin n)) (Q : Finset (Fin k)), Rainbow.Loose.Row c (L i) U Q → ¬Disjoint Q F) :
+  m ≤ (P ∩ F).card
+Rainbow.Loose.pieceRow {k n l d : ℕ} {c : Fin n → Fin n → Fin k} {T S : Finset (Fin n)} {P : Finset (Fin k)}
+  (sc : ∀ (u v : Fin n), c u v = c v u) (g : Rainbow.Packing.Piece c S d false T P) (len : l ≤ 2 * d) :
+  Rainbow.Loose.Row c l T P ∧ T ⊆ S
+Rainbow.Loose.firstRow {k n r : ℕ} {c : Fin n → Fin n → Fin k} {S : Finset (Fin n)}
+  (g : Rainbow.Long.Inside c S (2 * r + 1)) :
+  ∃ (T : Finset (Fin n)) (P : Finset (Fin k)),
+    Rainbow.Loose.Row c (2 * r + 1) T P ∧ T ⊆ S ∧ T.card ≤ Rainbow.Loose.slot r ∧ P.card ≤ Rainbow.Loose.slot r
+Rainbow.Loose.ranked {m f : ℕ} {L : ℕ → ℕ} (mp : 1 ≤ m) (lens : ∀ i < m, 3 ≤ L i)
+  (order : ∀ (i j : ℕ), i ≤ j → j < m → L j ≤ L i) (scope : 4 ≤ L 0 ∨ 2 ≤ m + f) :
+  Rainbow.Loose.Profile (Rainbow.Loose.rank L m f) L m f
+Rainbow.Loose.repeated {l m f : ℕ} (mp : 1 ≤ m) (len : 3 ≤ l) (scope : 4 ≤ l ∨ 2 ≤ m + f) :
+  Rainbow.Loose.Profile (Rainbow.Loose.stage l (m + f)) (fun (x : ℕ) => l) m f
+Rainbow.Loose.flatFits {l m f t k C x : ℕ} (mp : 1 ≤ m) :
+  Rainbow.Loose.Fits (Rainbow.Loose.stage l (m + f)) (fun (x : ℕ) => l) m f t k x C ↔
+    C * (t + 1) * x ^ Rainbow.Loose.dep l ≤ k ∧ C * (m + f) * x ^ Rainbow.Loose.capacity l (m + f) ≤ k
+Rainbow.Loose.pairLaw {l m f t k C : ℕ} (mp : 1 ≤ m) (len : 3 ≤ l) (scope : 4 ≤ l ∨ 2 ≤ m + f)
+  (money : Rainbow.Loose.unit (Rainbow.Loose.stage l (m + f)) ≤ C)
+  (large : (8 * C) ^ (3 * (Rainbow.Loose.stage l (m + f) + 1)) ≤ k) (v : C * (t + 1) ≤ k) (u : C * (m + f) ≤ k) :
+  let g := Rainbow.Loose.G (fun (x : ℕ) => l) m k t f;
+  IsLeast {N : ℕ | Rainbow.Loose.Works (fun (x : ℕ) => l) m k t f N} g ∧
+    Rainbow.Loose.value l (m + f) k t < 8 * ↑C * ↑g ∧
+      ↑g ≤ ↑(Rainbow.Loose.upperFactor (Rainbow.Loose.stage l (m + f)) C) * Rainbow.Loose.value l (m + f) k t
+Rainbow.Loose.even (r s : ℕ) : Rainbow.Loose.dep (2 * r) = r ∧ Rainbow.Loose.capacity (2 * r) s = 2 * r + 1
+Rainbow.Loose.odd (r s : ℕ) :
+  Rainbow.Loose.dep (2 * r + 1) = r + 1 ∧ Rainbow.Loose.capacity (2 * r + 1) s = if s = 1 then 2 * r + 1 else 2 * r + 3
+Rainbow.Loose.rootPow {a : ℕ} (pd : 1 ≤ a) (s k : ℕ) : Rainbow.Loose.rootAt a s k ^ a = ↑k / ↑s
+Rainbow.Loose.phase {t k a b s : ℕ} (pr : 1 ≤ b) (rd : b ≤ a) (pk : 1 ≤ k) (ps : 1 ≤ s) :
+  Rainbow.Loose.rootAt a s k ≤ Rainbow.Loose.rootAt b (t + 1) k ↔ (t + 1) ^ a ≤ s ^ b * k ^ (a - b)
+Rainbow.Loose.fundAll {k n r L R : ℕ} (pl : 1 ≤ L) (pr : 1 ≤ R)
+  (pay : Rainbow.Packing.fee r * Rainbow.Packing.bulk L R r ≤ k) (lo : 20 * k ≤ n)
+  (fit : n ≤ Rainbow.Long.scale L R (4 * r + 4)) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        (∀ i ≤ r,
+            ∃ (B : Finset (Fin k)),
+              B.card = (Rainbow.Long.coefficient r + 1) * Rainbow.Packing.bulk L R r ∧
+                ∀ l ∈ B, e l = Rainbow.Long.amount L R r i) ∧
+          (∀ (i : Fin k), e i ≤ Rainbow.Packing.ceilingAt L R r) ∧
+            ∀ d ≤ r, Rainbow.Packing.Stock r d (Rainbow.Packing.shift L R r d) R n e
+Rainbow.Loose.auxRate {k n r x L R : ℕ} (g : Rainbow.Packing.Grid r k n x L R) :
+  k ≤ Rainbow.Packing.charge r * (Rainbow.Long.scale L R (2 * r) * x ^ (r + 1))
+Rainbow.Loose.stockBoth {k n r x : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x)
+  (large : Rainbow.Packing.startCost r * x ^ (2 * r + 1) ≤ k) (lo : 20 * k ≤ n)
+  (hi : n ≤ Rainbow.Packing.space r * k * x) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧ (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧ Rainbow.Loose.Full r n x e
+Rainbow.Loose.tasksNE (r : ℕ) (L : ℕ → ℕ) (m f t : ℕ) : (Rainbow.Loose.tasks r L m f t).Nonempty
+Rainbow.Loose.taskPos {r m t f : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) {p : ℕ × ℕ}
+  (h : p ∈ Rainbow.Loose.tasks r L m f t) : 1 ≤ p.1 ∧ 1 ≤ p.2
+Rainbow.Loose.fits_iff {k r x m t f C : ℕ} {L : ℕ → ℕ} :
+  Rainbow.Loose.Fits r L m f t k x C ↔ ∀ p ∈ Rainbow.Loose.tasks r L m f t, C * p.1 * x ^ p.2 ≤ k
+Rainbow.Loose.dilate {k x C a b : ℕ} (xp : 1 ≤ x) (ap : 1 ≤ a) (cp : 1 ≤ C) (h : 1 * b * (8 * C * x) ^ a ≤ 4 * k) :
+  C * b * (x + 1) ^ a ≤ k
+Rainbow.Loose.breakPoint {k r m t f C : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (cp : 1 ≤ C)
+  (v : C * (t + 1) ≤ k) (u : C * (m + f) ≤ k) :
+  ∃ (x : ℕ), 1 ≤ x ∧ Rainbow.Loose.Fits r L m f t k x C ∧ ¬Rainbow.Loose.Fits r L m f t (4 * k) (8 * C * x) 1
+Rainbow.Loose.capScale {k r x C : ℕ} (hr : 2 ≤ r) (xp : 1 ≤ x) (cp : 1 ≤ C) (large : (8 * C) ^ (3 * (r + 1)) ≤ k)
+  (fit : C * x ^ (2 * r + 1) ≤ k) : (8 * C * x) ^ (r + 1) ≤ k
+Rainbow.Loose.window {k r m t f C : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f)
+  (money : Rainbow.Loose.unit r ≤ C) (large : (8 * C) ^ (3 * (r + 1)) ≤ k) (v : C * (t + 1) ≤ k) (u : C * (m + f) ≤ k) :
+  let g := Rainbow.Loose.G L m k t f;
+  IsLeast {N : ℕ | Rainbow.Loose.Works L m k t f N} g ∧
+    ∃ (x : ℕ),
+      1 ≤ x ∧
+        Rainbow.Loose.Fits r L m f t k x C ∧
+          ¬Rainbow.Loose.Fits r L m f t (4 * k) (8 * C * x) 1 ∧
+            20 * k * x < g ∧ g ≤ Rainbow.Loose.upperFactor r C * k * x
+Rainbow.Loose.below {k x a b : ℕ} (pd : 1 ≤ a) (sp : 1 ≤ b) (h : b * x ^ a ≤ k) : ↑x ≤ Rainbow.Loose.rootAt a b k
+Rainbow.Loose.above {k x a b : ℕ} (pd : 1 ≤ a) (sp : 1 ≤ b) (h : k ≤ b * x ^ a) : Rainbow.Loose.rootAt a b k ≤ ↑x
+Rainbow.Loose.readSize {k r x m t f C y : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f) (cp : 1 ≤ C)
+  (fit : Rainbow.Loose.Fits r L m f t k x C) (high : ¬Rainbow.Loose.Fits r L m f t (4 * k) y 1) :
+  ↑k * ↑x ≤ Rainbow.Loose.size r L m f t k ∧ Rainbow.Loose.size r L m f t k ≤ ↑k * ↑y
+Rainbow.Loose.mixedLaw {k r m t f C : ℕ} {L : ℕ → ℕ} (prof : Rainbow.Loose.Profile r L m f)
+  (money : Rainbow.Loose.unit r ≤ C) (large : (8 * C) ^ (3 * (r + 1)) ≤ k) (v : C * (t + 1) ≤ k) (u : C * (m + f) ≤ k) :
+  let g := Rainbow.Loose.G L m k t f;
+  IsLeast {N : ℕ | Rainbow.Loose.Works L m k t f N} g ∧
+    Rainbow.Loose.size r L m f t k < 8 * ↑C * ↑g ∧
+      ↑g ≤ ↑(Rainbow.Loose.upperFactor r C) * Rainbow.Loose.size r L m f t k

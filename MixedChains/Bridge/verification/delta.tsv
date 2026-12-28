@@ -1,0 +1,76 @@
+module	name	kind	axioms
+Rainbow.BatchB2	Rainbow.Damage.Budget	other	propext, Quot.sound, Classical.choice
+Rainbow.BatchB2	Rainbow.Damage.packB	thm	propext, Quot.sound, Classical.choice
+Rainbow.BatchB2	Rainbow.Damage.thresholdB	other	Classical.choice, propext, Quot.sound
+Rainbow.BatchB2	_private.Rainbow.BatchB2.0.Rainbow.Damage.prependB	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookCycle	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookCycle._proof_1	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookCycle._proof_2	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookLaw	thm	propext, Classical.choice, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookLaw._proof_1	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.bookTop	thm	propext, Quot.sound, Classical.choice
+Rainbow.BookB2	Rainbow.Book.bookTop._proof_1	thm	propext, Quot.sound
+Rainbow.BookB2	Rainbow.Book.spineRoutes	thm	propext, Quot.sound, Classical.choice
+Rainbow.BookB2	Rainbow.Damage.gridMiddle	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.TriLaw	other	propext, Classical.choice, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.TriLaw._proof_1	thm	
+Rainbow.LawB2	Rainbow.Damage.divisorB	other	propext, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.familyB	thm	propext, Classical.choice, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.floorB	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.matchB	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.matchB._proof_2	thm	propext, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.matchB._proof_3	thm	propext, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.matchB._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.matchB._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.matchB._proof_6	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.scaleB.eq_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.tri	thm	propext, Quot.sound, Classical.choice
+Rainbow.LawB2	Rainbow.Damage.tri._proof_2	thm	propext, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.tri._proof_3	thm	propext, Quot.sound
+Rainbow.LawB2	Rainbow.Damage.tri._proof_4	thm	propext, Quot.sound
+Rainbow.LowerB2	Rainbow.Damage.held	thm	propext, Quot.sound, Classical.choice
+Rainbow.LowerB2	Rainbow.Damage.held._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.LowerB2	Rainbow.Damage.held._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.LowerB2	Rainbow.Damage.held._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.LowerB2	Rainbow.Damage.scaleB	other	propext, Quot.sound, Classical.choice
+Rainbow.PagesB2	Rainbow.Book.bookGrid	thm	propext, Quot.sound, Classical.choice
+Rainbow.PagesB2	Rainbow.Book.bookGrid._proof_1	thm	propext, Quot.sound
+Rainbow.PagesB2	Rainbow.Book.bookGrid._proof_2	thm	propext, Quot.sound
+Rainbow.PagesB2	Rainbow.Book.drawB	thm	propext, Quot.sound, Classical.choice
+Rainbow.PagesB2	Rainbow.Book.pagesB	thm	propext, Quot.sound, Classical.choice
+Rainbow.PagesB2	Rainbow.Book.pagesB._proof_1	thm	propext, Quot.sound
+Rainbow.PagesB2	Rainbow.Book.pagesB._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.PagesB2	Rainbow.Book.pagesB._proof_3	thm	propext, Quot.sound
+Rainbow.PagesB2	Rainbow.Book.pagesB._proof_4	thm	propext
+Rainbow.PagesB2	Rainbow.Book.pagesB._proof_5	thm	propext, Quot.sound
+Rainbow.SmallB2	Rainbow.Damage.TwoLaw	other	propext, Quot.sound, Classical.choice
+Rainbow.SmallB2	Rainbow.Damage.TwoLaw._proof_1	thm	
+Rainbow.SmallB2	Rainbow.Damage.budgetSide	thm	propext, Quot.sound, Classical.choice
+Rainbow.SmallB2	Rainbow.Damage.budgetSide._proof_2	thm	propext, Quot.sound
+Rainbow.SmallB2	Rainbow.Damage.smallBooks	thm	propext, Quot.sound, Classical.choice
+Rainbow.TestB2	Rainbow.Damage.breaks	thm	propext, Classical.choice, Quot.sound
+Rainbow.TestB2	Rainbow.Damage.bridgeCounter	thm	propext, Quot.sound, Classical.choice
+Rainbow.TestB2	Rainbow.Damage.constrained	thm	propext, Quot.sound, Classical.choice
+Rainbow.TestB2	Rainbow.Damage.floorPower	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.blend	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.cutB	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.cutB._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.cutB._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.cutB._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.cutB._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.denseB	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_1	thm	propext, Quot.sound
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_2	thm	propext, Quot.sound
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_3	thm	propext, Quot.sound
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.denseB._proof_6	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.survivors	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	Rainbow.Damage.takeFirst	thm	propext, Quot.sound
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.loneB	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB	thm	propext, Quot.sound, Classical.choice
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB._proof_1	thm	propext, Quot.sound
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB._proof_2	thm	propext, Quot.sound
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB._proof_3	thm	propext, Quot.sound
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB._proof_4	thm	propext, Quot.sound
+Rainbow.UpperB2	_private.Rainbow.UpperB2.0.Rainbow.Damage.priceB._proof_5	thm	propext, Quot.sound

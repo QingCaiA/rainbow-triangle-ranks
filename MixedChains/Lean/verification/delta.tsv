@@ -1,0 +1,301 @@
+module	name	kind	axioms
+Rainbow.AvoidB2	Rainbow.Loose.Fits.eq_1	thm	propext
+Rainbow.AvoidB2	Rainbow.Loose.block	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_1	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_2	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_3	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_4	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_5	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.block._proof_6	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.cover	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cover._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cover._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cutStop	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cutStop._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cutStop._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cutStop._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.cutStop._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.depthTop	thm	Classical.choice, propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.depthTop._proof_1	thm	Classical.choice, propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.prefixStop._proof_6	thm	propext, Quot.sound, Classical.choice
+Rainbow.AvoidB2	Rainbow.Loose.sizeAt	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.sizeAt._proof_1	thm	propext, Quot.sound
+Rainbow.AvoidB2	Rainbow.Loose.topStop	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centre	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_1	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_10	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_11	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_12	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_13	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_14	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_15	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_16	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_17	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_18	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_19	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_2	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_20	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_21	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_22	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_23	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_24	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_25	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_26	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_27	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_28	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_29	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_3	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_30	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_31	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_32	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_33	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_34	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_35	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_36	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_37	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_38	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_39	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_4	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_40	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_41	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_42	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_43	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_44	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_45	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_46	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_47	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_48	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_49	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_5	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_50	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_51	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_52	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_53	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_54	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_55	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_56	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_57	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_58	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_59	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_6	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_60	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_61	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_62	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_63	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_64	thm	Classical.choice, propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_65	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_66	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_67	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_68	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_69	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_7	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_70	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_71	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_72	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_73	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_74	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_75	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_76	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_77	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_78	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_79	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_8	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_80	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_81	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_82	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_83	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_84	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_85	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_86	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_87	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_88	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_89	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_9	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_90	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_91	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_92	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_93	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centre._proof_94	thm	propext, Quot.sound
+Rainbow.CentreB2	Rainbow.Loose.centrePeak	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_10	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_11	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_12	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_6	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_7	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_8	thm	propext, Quot.sound, Classical.choice
+Rainbow.CentreB2	Rainbow.Loose.centrePeak._proof_9	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.afterDrop	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.afterDrop._proof_1	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.assemble	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_1	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_6	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_7	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_8	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.assemble._proof_9	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.common	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.funds	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.nextRow	thm	propext, Quot.sound, Classical.choice
+Rainbow.ForceB2	Rainbow.Loose.nextRow._proof_1	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.nextRow._proof_2	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.nextRow._proof_3	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.nextRow._proof_4	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.nextRow._proof_5	thm	propext, Quot.sound
+Rainbow.ForceB2	Rainbow.Loose.unit	other	propext
+Rainbow.ModelB2	Rainbow.Loose.Batch	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.add	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.below	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.below.add	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.below.casesOn	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.below.nil	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.below.rec	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.brecOn	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.casesOn	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.first	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.first._proof_1	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.first._proof_2	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.hit	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.hit._proof_1	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.hit._proof_2	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.hit._proof_3	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.nil	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.prefix	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.prefix._proof_1	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.prefix._proof_2	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Batch.rec	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Batch.recOn	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Fits	other	propext
+Rainbow.ModelB2	Rainbow.Loose.G	other	Classical.choice, propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.Has	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Profile	other	
+Rainbow.ModelB2	Rainbow.Loose.Row	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Row.change	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Row.inside	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.Works	other	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.dep	other	
+Rainbow.ModelB2	Rainbow.Loose.firstRow	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.firstRow._proof_1	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.firstRow._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.firstRow._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.firstRow._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.pieceRow	thm	propext, Quot.sound, Classical.choice
+Rainbow.ModelB2	Rainbow.Loose.pieceRow._proof_1	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.pieceRow._proof_2	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.pieceRow._proof_3	thm	propext, Quot.sound
+Rainbow.ModelB2	Rainbow.Loose.slot	other	propext
+Rainbow.PairB2	Rainbow.Loose.capacity	other	
+Rainbow.PairB2	Rainbow.Loose.dep.eq_1	thm	
+Rainbow.PairB2	Rainbow.Loose.even	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.even._proof_1	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.even._proof_2	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_1	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_2	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_3	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_4	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_5	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.flatFits._proof_6	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.odd	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.odd._proof_1	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.odd._proof_2	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw._proof_1	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw._proof_2	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw._proof_3	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw._proof_4	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.pairLaw._proof_5	thm	propext, Classical.choice, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.phase	thm	propext, Quot.sound, Classical.choice
+Rainbow.PairB2	Rainbow.Loose.phase._proof_1	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.rank	other	
+Rainbow.PairB2	Rainbow.Loose.rank.eq_1	thm	
+Rainbow.PairB2	Rainbow.Loose.ranked	thm	propext, Quot.sound, Classical.choice
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_1	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_10	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_11	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_12	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_13	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_2	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_3	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_4	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_5	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_6	thm	Classical.choice, propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_7	thm	propext, Quot.sound, Classical.choice
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_8	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.ranked._proof_9	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated	thm	propext, Quot.sound, Classical.choice
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_1	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_2	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_3	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_4	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_5	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.repeated._proof_6	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.rootPow	thm	propext, Quot.sound, Classical.choice
+Rainbow.PairB2	Rainbow.Loose.rootPow._proof_1	thm	propext, Quot.sound
+Rainbow.PairB2	Rainbow.Loose.stage	other	
+Rainbow.PairB2	Rainbow.Loose.stage.eq_1	thm	
+Rainbow.PairB2	Rainbow.Loose.value	other	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.Full	other	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.auxRate	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.auxRate._proof_1	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.auxRate._proof_2	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.fundAll	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_1	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_2	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_3	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_4	thm	propext, Quot.sound
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_6	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_7	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.fundAll._proof_8	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth._proof_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth._proof_3	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.ReserveB2	Rainbow.Loose.stockBoth._proof_5	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.above	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.above._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.below	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.below._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.breakPoint	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.breakPoint._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.breakPoint._proof_2	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.breakPoint._proof_3	thm	propext, Classical.choice, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.breakPoint._proof_4	thm	propext, Classical.choice, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.capScale	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.capScale._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.dilate	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.dilate._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff._proof_2	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff._proof_3	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff._proof_4	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.fits_iff._proof_5	thm	propext
+Rainbow.ScaleB2	Rainbow.Loose.mixedLaw	thm	propext, Classical.choice, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.mixedLaw._proof_1	thm	propext, Classical.choice, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.readSize	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.readSize._proof_1	thm	propext, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.rootAt	other	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.size	other	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.taskPos	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.tasks	other	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.tasks.eq_1	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.tasksNE	thm	propext, Quot.sound, Classical.choice
+Rainbow.ScaleB2	Rainbow.Loose.upperFactor	other	
+Rainbow.ScaleB2	Rainbow.Loose.window	thm	propext, Classical.choice, Quot.sound
+Rainbow.ScaleB2	Rainbow.Loose.window._proof_1	thm	propext, Quot.sound

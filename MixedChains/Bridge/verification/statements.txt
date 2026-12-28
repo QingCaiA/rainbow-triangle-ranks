@@ -1,0 +1,191 @@
+def Rainbow.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i
+def Rainbow.Link.Join.{u_1, u_2} : {A : Type u_1} →
+  {D : Type u_2} →
+    (A → A → Prop) → A → (D → D → Prop) → D → (m : ℕ) → Rainbow.Link.Node A D m → Rainbow.Link.Node A D m → Prop :=
+fun {A : Type u_1} {D : Type u_2} (G : A → A → Prop) (a : A) (J : D → D → Prop) (d : D) (m : ℕ)
+    (x y : Rainbow.Link.Node A D m) =>
+  (∃ (u : A) (v : A), x = Rainbow.Link.left u ∧ y = Rainbow.Link.left v ∧ G u v) ∨
+    (∃ (u : D) (v : D), x = Rainbow.Link.right u ∧ y = Rainbow.Link.right v ∧ J u v) ∨
+      Rainbow.Link.Route a d m x y ∨ Rainbow.Link.Route a d m y x
+def Rainbow.Link.Unique.{u_1, u_3, u_4} : {A : Type u_1} →
+  {V : Type u_3} → {C : Type u_4} → (V → V → C) → (A → A → Prop) → (A → V) → Prop :=
+fun {A : Type u_1} {V : Type u_3} {C : Type u_4} (c : V → V → C) (G : A → A → Prop) (f : A → V) =>
+  ∀ (x y : A), G x y → ∀ (u v : A), G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Rainbow.Damage.many.{u_1} : {W : Type u_1} → (W → W → Prop) → (r : ℕ) → Fin r × W → Fin r × W → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (r : ℕ) (x y : Fin r × W) => x.1 = y.1 ∧ G x.2 y.2
+@[reducible] def Rainbow.Damage.family : (t m : ℕ) →
+  Rainbow.Link.Node ((Unit ⊕ Unit) ⊕ Fin t) ((Unit ⊕ Unit) ⊕ Fin 2) m →
+    Rainbow.Link.Node ((Unit ⊕ Unit) ⊕ Fin t) ((Unit ⊕ Unit) ⊕ Fin 2) m → Prop :=
+fun (t m : ℕ) =>
+  Rainbow.Link.Join (Rainbow.Link.Bip t) (Rainbow.Link.anchor t) (Rainbow.Link.Bip 2) (Rainbow.Link.anchor 2) m
+def Rainbow.Damage.Window.{u_1} : {W : Type u_1} → (W → W → Prop) → ℕ → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (L k n : ℕ) =>
+  ∃ (w : Fin k → ℕ) (B : Finset (Fin k)),
+    ∑ i : Fin k, w i = n.choose 2 ∧
+      (∀ (i : Fin k), w i ≤ n ^ 2 / k + 1) ∧
+        (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c) ∧
+          ∀ (c : Fin n → Fin n → Fin k),
+            Rainbow.Matches w c →
+              ∀ (U : Finset (Fin n)) (F : Finset (Fin k)) (Z : Fin n → Fin n → Prop),
+                L * (U.card * n) ≤ k ^ 2 →
+                  (∀ (x y : Fin n), Z x y ↔ Z y x) →
+                    L * Rainbow.Damage.chargeRows c (Finset.univ \ U) B (Rainbow.Damage.spoil c F Z) ≤ 2 * k ^ 2 →
+                      Rainbow.Damage.hit c (Finset.univ \ U) F Z G
+def Rainbow.Link.Protected.{u_3, u_4, u_5} : {V : Type u_3} →
+  {C : Type u_4} → (V → V → C) → Finset V → Finset C → {W : Type u_5} → (W → W → Prop) → Prop :=
+fun {V : Type u_3} {C : Type u_4} (c : V → V → C) (S : Finset V) (F : Finset C) {W : Type u_5} (K : W → W → Prop) =>
+  ∃ (k : W → V), Function.Injective k ∧ (∀ (i : W), k i ∈ S) ∧ Rainbow.Link.Unique c K k ∧ Rainbow.Link.Avoid c K k F
+def Rainbow.Damage.Budget.{u_1} : {W : Type u_1} → (W → W → Prop) → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (m k t f N : ℕ) =>
+  ∀ n ≥ N,
+    ∀ (w : Fin k → ℕ),
+      ∑ i : Fin k, w i = n.choose 2 →
+        ∃ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches w c ∧
+            ∃ (U : Finset (Fin n)) (B : Finset (Fin k)),
+              U.card ≤ t ∧ B.card ≤ f ∧ ¬Rainbow.Link.Protected c (Finset.univ \ U) B (Rainbow.Damage.many G m)
+def Rainbow.Damage.thresholdB.{u_1} : {W : Type u_1} → (W → W → Prop) → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun {W : Type u_1} (G : W → W → Prop) (m k t f : ℕ) => sInf {N : ℕ | Rainbow.Damage.Budget G m k t f N}
+def Rainbow.Damage.scaleB : ℕ → ℕ → ℕ → ℝ :=
+fun (k s t : ℕ) => min (Rainbow.Damage.joint k s) (↑k ^ 2 / ↑(max 1 t))
+def Rainbow.Damage.TriLaw.{u_1} : {W : Type u_1} → (W → W → Prop) → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) =>
+  ∃ (J : ℕ),
+    1 ≤ J ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∀ (m f t : ℕ),
+          1 ≤ m →
+            (m + f) * (2 * J) ^ 2 ≤ k →
+              max 1 t * (2 * J) ^ 2 ≤ k →
+                let g := Rainbow.Damage.thresholdB G m k t f;
+                IsLeast {N : ℕ | Rainbow.Damage.Budget G m k t f N} g ∧
+                  Rainbow.Damage.scaleB k (m + f) t / ↑J < ↑g ∧ ↑g ≤ 12289 * Rainbow.Damage.scaleB k (m + f) t
+def Rainbow.Damage.TwoLaw.{u_1} : {W : Type u_1} → (W → W → Prop) → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) =>
+  ∃ (J : ℕ),
+    1 ≤ J ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∀ (m f t : ℕ),
+          1 ≤ m →
+            (m + f) * (2 * J) ^ 2 ≤ k →
+              max 1 t * (2 * J) ^ 2 ≤ k →
+                let h := min (√(↑k ^ 3 / ↑(m + f))) (↑k ^ 2 / ↑(max 1 t));
+                h < Rainbow.cubeScale k →
+                  let g := Rainbow.Damage.thresholdB G m k t f;
+                  IsLeast {N : ℕ | Rainbow.Damage.Budget G m k t f N} g ∧ h / ↑J < ↑g ∧ ↑g ≤ 12289 * h
+def Rainbow.Damage.FromGrid.{u_3} : {W : Type u_3} → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_3} (G : W → W → Prop) (p q : ℕ) =>
+  ∀ {V C : Type} [inst : DecidableEq V] [inst : DecidableEq C] {c : V → V → C} {S : Finset V} {e : C},
+    (∀ (x y : V), c x y = c y x) →
+      Rainbow.Routes.Block (fun (x y : V) => Rainbow.Link.Pair c S q x y ∧ c x y ≠ e) S p p →
+        Rainbow.Link.Protected c S {e} G
+def Rainbow.Routes.Middle.{u_6} : {W : Type u_6} → [inst : Fintype W] → (W → W → Prop) → Prop :=
+fun {W : Type u_6} [Fintype W] (G : W → W → Prop) =>
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (N : ℕ),
+          IsLeast {n : ℕ | Rainbow.Graph.Universal Finset.univ G k n} N ∧
+            Rainbow.cubeScale k / ↑L < ↑N ∧ ↑N ≤ 12289 * Rainbow.cubeScale k
+def Rainbow.Damage.Cyclic.{u_1} : {W : Type u_1} → (W → W → Prop) → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) =>
+  ∃ (X : Finset W), X.Nonempty ∧ ∀ x ∈ X, ∃ y ∈ X, ∃ z ∈ X, y ≠ z ∧ x ≠ y ∧ x ≠ z ∧ G x y ∧ G x z
+def Rainbow.Book.adj : (t : ℕ) → Rainbow.Book.Node t → Rainbow.Book.Node t → Prop :=
+fun (t : ℕ) (x y : Rainbow.Book.Node t) => Rainbow.Book.arc x y ∨ Rainbow.Book.arc y x
+def Rainbow.Book.arc : {t : ℕ} → Rainbow.Book.Node t → Rainbow.Book.Node t → Prop :=
+fun {t : ℕ} (x y : Rainbow.Book.Node t) =>
+  x = Rainbow.Book.l ∧ y = Rainbow.Book.r ∨
+    (∃ (i : Fin t), x = Rainbow.Book.l ∧ y = Rainbow.Book.leaf i) ∨
+      ∃ (i : Fin t), x = Rainbow.Book.r ∧ y = Rainbow.Book.leaf i
+def Rainbow.Damage.joint : ℕ → ℕ → ℝ :=
+fun (k r : ℕ) => min (Rainbow.cubeScale k) √(↑k ^ 3 / ↑r)
+def Rainbow.cubeScale : ℕ → ℝ :=
+fun (k : ℕ) => ↑k ^ (4 / 3)
+Rainbow.Damage.packB.{u_1, u_2, u_3} {W : Type u_1} {V : Type u_2} {C : Type u_3} {c : V → V → C} {G : W → W → Prop}
+  {r : ℕ} [Fintype W] [Fintype V] [DecidableEq V] [DecidableEq C] {U₀ : Finset V} {B : Finset C}
+  (hit :
+    ∀ (U : Finset V) (F : Finset C),
+      U.card ≤ (r - 1) * Fintype.card W →
+        F.card ≤ (r - 1) * Fintype.card W ^ 2 → Rainbow.Link.Protected c (Finset.univ \ (U₀ ∪ U)) (B ∪ F) G) :
+  Rainbow.Link.Protected c (Finset.univ \ U₀) B (Rainbow.Damage.many G r)
+Rainbow.Damage.gridMiddle.{u_1} {W : Type u_1} {G : W → W → Prop} {p q : ℕ} [Fintype W]
+  (rule : Rainbow.Damage.FromGrid G p q)
+  (bound : ∀ (k : ℕ), 1 ≤ k → Rainbow.Graph.Universal Finset.univ G k ⌈12288 * Rainbow.cubeScale k⌉₊) :
+  Rainbow.Routes.Middle G
+Rainbow.Book.spineRoutes (t : ℕ) :
+  Rainbow.Routes.Packets Finset.univ (Rainbow.Book.adj t) (fun (x : Option (Fin t)) => Rainbow.Book.l)
+    fun (x : Option (Fin t)) => Rainbow.Book.r
+Rainbow.Book.bookTop {t k : ℕ} (ht : 3 ≤ t) (hk : 1 ≤ k) :
+  Rainbow.Graph.Universal Finset.univ (Rainbow.Book.adj t) k ⌈12288 * Rainbow.cubeScale k⌉₊
+Rainbow.Book.bookCycle {t : ℕ} (ht : 1 ≤ t) : Rainbow.Damage.Cyclic (Rainbow.Book.adj t)
+Rainbow.Book.bookLaw (t : ℕ) (ht : 3 ≤ t) : Rainbow.Damage.TriLaw (Rainbow.Book.adj t)
+Rainbow.Damage.floorB {s k t J : ℕ} (hp : 0 < J) (hk : (2 * J) ^ 3 ≤ k) (pos : 1 ≤ s) (few : s * (2 * J) ^ 2 ≤ k)
+  (cut : max 1 t * (2 * J) ^ 2 ≤ k) :
+  let n := ⌊Rainbow.Damage.scaleB k s t / ↑J⌋₊;
+  2 * k ≤ n ∧ n ^ 3 * J ^ 3 ≤ k ^ 4 ∧ s * J ^ 2 * n ^ 2 ≤ k ^ 3 ∧ J * t * n ≤ k ^ 2
+Rainbow.Damage.matchB.{u_1} {W : Type u_1} {G : W → W → Prop} {m f k t L : ℕ} [Fintype W] (large : 4 ≤ L)
+  (win : ∀ (n : ℕ), 2 * k ≤ n → n ^ 3 * L ^ 3 ≤ k ^ 4 → Rainbow.Damage.Window G L k n)
+  (hk : (2 * Rainbow.Damage.divisorB W L) ^ 3 ≤ k) (kp : 1 ≤ k) (mp : 1 ≤ m)
+  (few : (m + f) * (2 * Rainbow.Damage.divisorB W L) ^ 2 ≤ k)
+  (cut : max 1 t * (2 * Rainbow.Damage.divisorB W L) ^ 2 ≤ k)
+  (top : ∃ (N : ℕ), Rainbow.Damage.Budget G m k t f N ∧ ↑N ≤ 12289 * Rainbow.Damage.scaleB k (m + f) t) :
+  let g := Rainbow.Damage.thresholdB G m k t f;
+  IsLeast {v : ℕ | Rainbow.Damage.Budget G m k t f v} g ∧
+    Rainbow.Damage.scaleB k (m + f) t / ↑(Rainbow.Damage.divisorB W L) < ↑g ∧
+      ↑g ≤ 12289 * Rainbow.Damage.scaleB k (m + f) t
+Rainbow.Damage.tri.{u_1} {W : Type u_1} {G : W → W → Prop} {p q : ℕ} [Fintype W] (rule : Rainbow.Damage.FromGrid G p q)
+  (cy : Rainbow.Damage.Cyclic G) (up : Rainbow.Routes.Middle G) : Rainbow.Damage.TriLaw G
+Rainbow.Damage.familyB (a b : ℕ) (ha : 4 ≤ a) : Rainbow.Damage.TriLaw (Rainbow.Damage.family a b)
+Rainbow.Damage.held.{u_1} {W : Type u_1} {G : W → W → Prop} {s k n t L : ℕ} [Fintype W]
+  (win : Rainbow.Damage.Window G L k n) (hk : 1 ≤ k) (nk : k ≤ n)
+  (room : 4 * L * s * (Fintype.card W + 1) ^ 2 * n ^ 2 ≤ k ^ 3) (cut : 2 * L * t * n ≤ k ^ 2) :
+  ∃ (w : Fin k → ℕ),
+    ∑ i : Fin k, w i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches w c →
+            ∀ (m f : ℕ),
+              m + f ≤ s →
+                ∀ (U₀ : Finset (Fin n)) (B₀ : Finset (Fin k)),
+                  U₀.card ≤ t → B₀.card ≤ f → Rainbow.Link.Protected c (Finset.univ \ U₀) B₀ (Rainbow.Damage.many G m)
+Rainbow.Book.pagesB {V C : Type} [DecidableEq C] {c : V → V → C} {S : Finset V} {x y : V} {q t : ℕ}
+  (pair : Rainbow.Link.Pair c S q x y) (cap : 2 * t + 2 ≤ q) (e : C) :
+  ∃ (f : Fin t → V),
+    (∀ (i : Fin t), Rainbow.Book.Page c x y (f i)) ∧
+      (∀ (i j : Fin t), i ≠ j → Disjoint (Rainbow.Book.inks c x y (f i)) (Rainbow.Book.inks c x y (f j))) ∧
+        ∀ (i : Fin t), f i ∈ S ∧ e ∉ Rainbow.Book.inks c x y (f i)
+Rainbow.Book.drawB {V C : Type} [DecidableEq C] {c : V → V → C} {S : Finset V} {x y : V} {ex : C} {t : ℕ}
+  (sc : ∀ (x y : V), c x y = c y x) (hx : x ∈ S) (hy : y ∈ S) (pair : Rainbow.Link.Pair c S (2 * t + 2) x y)
+  (clean : c x y ≠ ex) : Rainbow.Link.Protected c S {ex} (Rainbow.Book.adj t)
+Rainbow.Book.bookGrid (t : ℕ) : Rainbow.Damage.FromGrid (Rainbow.Book.adj t) 1 (2 * t + 2)
+Rainbow.Damage.budgetSide.{u_1} {W : Type u_1} {G : W → W → Prop} {p q : ℕ} [Fintype W]
+  (rule : Rainbow.Damage.FromGrid G p q) (cy : Rainbow.Damage.Cyclic G) : Rainbow.Damage.TwoLaw G
+Rainbow.Damage.smallBooks (a : ℕ) (ha : 1 ≤ a) : Rainbow.Damage.TwoLaw (Rainbow.Book.adj a)
+Rainbow.Damage.floorPower (q : ℕ) (hp : 1 ≤ q) : ↑q ^ 16 ≤ Rainbow.Damage.scaleB (q ^ 12) (q ^ 3) 0
+Rainbow.Damage.constrained (q : ℕ) (hp : 1 ≤ q) {δ : ℝ} (he : δ ≤ 3⁻¹) : ↑q ^ 12 * (↑q ^ 9) ^ δ ≤ ↑q ^ 15
+Rainbow.Damage.breaks.{u_1} {W : Type u_1} {G : W → W → Prop} (g : Rainbow.Damage.TriLaw G) (A : ℕ) :
+  ∀ᶠ (q : ℕ) in Filter.atTop,
+    ∀ δ ≤ 3⁻¹, ↑A * (↑q ^ 12 * (↑q ^ 9) ^ δ) < ↑(Rainbow.Damage.thresholdB G (q ^ 3) (q ^ 12) 0 0)
+Rainbow.Damage.bridgeCounter (A : ℕ) :
+  ∀ᶠ (q : ℕ) in Filter.atTop,
+    ∀ δ ≤ 3⁻¹,
+      ↑A * (↑q ^ 12 * (↑q ^ 9) ^ δ) < ↑(Rainbow.Damage.thresholdB (Rainbow.Damage.family 4 0) (q ^ 3) (q ^ 12) 0 0)
+Rainbow.Damage.survivors.{u_1} {W : Type u_1} {G : W → W → Prop} {r k n : ℕ} {c : Fin n → Fin n → Fin k}
+  {F B : Finset (Fin k)} (stop : ¬Rainbow.Link.Protected c Finset.univ F G)
+  (copies : Rainbow.Link.Protected c Finset.univ B (Rainbow.Damage.many G r)) : r ≤ (F \ B).card
+Rainbow.Damage.denseB.{u_1} {W : Type u_1} {G : W → W → Prop} {m k t f : ℕ} (cy : Rainbow.Damage.Cyclic G) (mp : 1 ≤ m)
+  (le : m + f ≤ k) (cut : ¬Rainbow.cubeScale k ≤ √(↑k ^ 3 / ↑(m + f))) :
+  ∃ (N : ℕ), Rainbow.Damage.Budget G m k t f N ∧ ↑N ≤ 12289 * Rainbow.Damage.joint k (m + f)
+Rainbow.Damage.blend.{u_1} {W : Type u_1} {G : W → W → Prop} [Fintype W] (cy : Rainbow.Damage.Cyclic G)
+  (up : Rainbow.Routes.Middle G) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (m f t : ℕ),
+      1 ≤ m → m + f ≤ k → ∃ (N : ℕ), Rainbow.Damage.Budget G m k t f N ∧ ↑N ≤ 12289 * Rainbow.Damage.joint k (m + f)
+Rainbow.Damage.takeFirst.{u_1} {W : Type u_1} {G : W → W → Prop} {m k n : ℕ} {c : Fin n → Fin n → Fin k}
+  {U : Finset (Fin n)} {B : Finset (Fin k)} (mp : 1 ≤ m)
+  (copies : Rainbow.Link.Protected c U B (Rainbow.Damage.many G m)) : Rainbow.Link.Protected c U B G
+Rainbow.Damage.cutB.{u_1} {W : Type u_1} {G : W → W → Prop} {m k t f : ℕ} (cy : Rainbow.Damage.Cyclic G) (mp : 1 ≤ m)
+  (kp : 1 ≤ k) (pt : 1 ≤ t) (tk : t ≤ k) :
+  ∃ (N : ℕ), Rainbow.Damage.Budget G m k t f N ∧ ↑N ≤ 12289 * (↑k ^ 2 / ↑(max 1 t))
