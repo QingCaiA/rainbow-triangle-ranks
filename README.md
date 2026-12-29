@@ -1,3 +1,15 @@
+## [Rainbow quota thresholds for a loose triangle path and disjoint books](ChainsAndBooks/README.md)
+
+三角形松链与书图点不交并的全局彩虹配额阈值
+
+For the disjoint union of a five-triangle loose path and a three-page book, consider the least N such that for every n ≥ N each list of k labelled nonnegative integers summing to n(n−1)/2 admits an edge-colouring of the complete graph on n vertices with those counts and no rainbow copy. All 22 target edges must be distinct in colour for a copy to count. The threshold is Θ(k^(6/5)) as k grows. The lower bound uses one realizable list for each sufficiently large k. The threshold theorem is formalized in Lean.
+
+OpenAI Codex generated mathematical arguments, Lean code and documentation. Gemini Helium assisted with literature searches and static review of drafts. This software release includes a technical report. It has not undergone human peer review and makes no claim of priority.
+
+[Report and source](ChainsAndBooks/README.md) · [Previous snapshot](https://github.com/QingCaiA/rainbow-triangle-ranks/tree/04cd7ed93515a7ad71e5d5ead9dccead1574d04e)
+
+---
+
 ## [Rainbow quota thresholds for mixed packings of loose triangle paths](MixedChains/README.md)
 
 三角形松链的配额阈值与异长打包

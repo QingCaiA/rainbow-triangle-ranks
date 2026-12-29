@@ -1,0 +1,17 @@
+Job limit for private commitment (bytes) 4294967296
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Source checks passed for 40 modules and 383 named public theorems and lemmas.
+PASS stable dependency prefix (31 modules)
+PASS locked historical closure (31 modules)
+PASS fresh compilation
+PASS transitive axiom audit for 1601 declarations, union [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow.Law Rainbow.Shared.requested_witness [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow.Law Rainbow.Shared.t5_b3 [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow.Growth Rainbow.Shared.chain_books [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow.Growth Rainbow.Shared.growth [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow.Growth Rainbow.Shared.t5_many_b3 [propext, Quot.sound, Classical.choice]
+PROJECT_AX Rainbow Rainbow.Shared.t5_b3_threshold [propext, Quot.sound, Classical.choice]
+1601 entries, 0 identical repeats
+PASS kernel replay, 40 modules, 1601 declarations, 1230 theorem declarations
+PASS all checks
+Per-process peak private commitment (bytes) 3350675456

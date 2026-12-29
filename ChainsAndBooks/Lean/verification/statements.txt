@@ -1,0 +1,323 @@
+def Rainbow.pairs.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → Finset (V × V) :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  {p ∈ S ×ˢ S | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ B}
+def Rainbow.mass.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → ℕ :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  (Rainbow.pairs c S B).card
+def Rainbow.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i
+def Folio.pairs.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → Finset (V × V) :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  {p ∈ S ×ˢ S | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ B}
+def Folio.mass.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → ℕ :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  (Folio.pairs c S B).card
+def Folio.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Folio.mass c Finset.univ {i} = 2 * w i
+def Rainbow.Graph.Copy.{u_1, u_2, u_3} : {W : Type u_1} →
+  {V : Type u_2} → {C : Type u_3} → (V → V → C) → Finset W → (W → W → Prop) → Prop :=
+fun {W : Type u_1} {V : Type u_2} {C : Type u_3} (c : V → V → C) (X : Finset W) (G : W → W → Prop) =>
+  ∃ (f : W → V),
+    Set.InjOn f ↑X ∧
+      ∀ x ∈ X, ∀ y ∈ X, G x y → ∀ u ∈ X, ∀ v ∈ X, G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Rainbow.Graph.Universal.{u_1} : {W : Type u_1} → Finset W → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (X : Finset W) (G : W → W → Prop) (k N : ℕ) =>
+  ∀ n ≥ N,
+    ∀ (w : Fin k → ℕ),
+      ∑ i : Fin k, w i = n.choose 2 →
+        ∃ (c : Fin n → Fin n → Fin k),
+          (∀ (x y : Fin n), c x y = c y x) ∧
+            (∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i) ∧ ¬Rainbow.Graph.Copy c X G
+def Rainbow.ChainRate.loose : ℕ → ℕ → ℕ → Prop :=
+fun (m x y : ℕ) => x ≠ y ∧ ∃ i < m, 2 * i ≤ x ∧ x ≤ 2 * i + 2 ∧ 2 * i ≤ y ∧ y ≤ 2 * i + 2
+def Rainbow.Long.Inside.{u_1, u_2} : {V : Type u_1} → {C : Type u_2} → (V → V → C) → Finset V → ℕ → Prop :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (m : ℕ) =>
+  ∃ (f : ℕ → V),
+    (∀ i ∈ Finset.range (2 * m + 1), f i ∈ S) ∧
+      Set.InjOn f ↑(Finset.range (2 * m + 1)) ∧
+        ∀ x ∈ Finset.range (2 * m + 1),
+          ∀ y ∈ Finset.range (2 * m + 1),
+            Rainbow.ChainRate.loose m x y →
+              ∀ u ∈ Finset.range (2 * m + 1),
+                ∀ v ∈ Finset.range (2 * m + 1),
+                  Rainbow.ChainRate.loose m u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+@[reducible] def Folio.Book.Node : ℕ → Type :=
+fun (t : ℕ) => Option (Option (Fin t))
+@[reducible] def Folio.Book.l : {t : ℕ} → Folio.Book.Node t :=
+fun {t : ℕ} => none
+@[reducible] def Folio.Book.r : {t : ℕ} → Folio.Book.Node t :=
+fun {t : ℕ} => some none
+@[reducible] def Folio.Book.leaf : {t : ℕ} → Fin t → Folio.Book.Node t :=
+fun {t : ℕ} (i : Fin t) => some (some i)
+def Folio.Book.arc : {t : ℕ} → Folio.Book.Node t → Folio.Book.Node t → Prop :=
+fun {t : ℕ} (x y : Folio.Book.Node t) =>
+  x = Folio.Book.l ∧ y = Folio.Book.r ∨
+    (∃ (i : Fin t), x = Folio.Book.l ∧ y = Folio.Book.leaf i) ∨ ∃ (i : Fin t), x = Folio.Book.r ∧ y = Folio.Book.leaf i
+def Folio.Book.adj : (t : ℕ) → Folio.Book.Node t → Folio.Book.Node t → Prop :=
+fun (t : ℕ) (x y : Folio.Book.Node t) => Folio.Book.arc x y ∨ Folio.Book.arc y x
+def Folio.Link.Unique.{u_1, u_2, u_3} : {V : Type u_1} →
+  {C : Type u_2} → {A : Type u_3} → (V → V → C) → (A → A → Prop) → (A → V) → Prop :=
+fun {V : Type u_1} {C : Type u_2} {A : Type u_3} (c : V → V → C) (G : A → A → Prop) (f : A → V) =>
+  ∀ (x y : A), G x y → ∀ (u v : A), G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Folio.Link.Avoid.{u_1, u_2, u_3} : {V : Type u_1} →
+  {C : Type u_2} → {A : Type u_3} → (V → V → C) → (A → A → Prop) → (A → V) → Finset C → Prop :=
+fun {V : Type u_1} {C : Type u_2} {A : Type u_3} (c : V → V → C) (G : A → A → Prop) (f : A → V) (F : Finset C) =>
+  ∀ (x y : A), G x y → c (f x) (f y) ∉ F
+def Folio.Link.Protected.{u_1, u_2, u_4} : {V : Type u_1} →
+  {C : Type u_2} → (V → V → C) → Finset V → Finset C → {W : Type u_4} → (W → W → Prop) → Prop :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (F : Finset C) {W : Type u_4} (K : W → W → Prop) =>
+  ∃ (k : W → V), Function.Injective k ∧ (∀ (i : W), k i ∈ S) ∧ Folio.Link.Unique c K k ∧ Folio.Link.Avoid c K k F
+def Folio.Link.Pair.{u_1, u_2} : {V : Type u_1} → {C : Type u_2} → (V → V → C) → Finset V → ℕ → V → V → Prop :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (q : ℕ) (x y : V) =>
+  ∀ (F : Finset C), F.card ≤ q → ∃ z ∈ S, x ≠ z ∧ y ≠ z ∧ c x z ≠ c y z ∧ c x z ∉ F ∧ c y z ∉ F
+def Folio.Routes.Block.{u_1} : {V : Type u_1} → (V → V → Prop) → Finset V → ℕ → ℕ → Prop :=
+fun {V : Type u_1} (R : V → V → Prop) (S : Finset V) (p t : ℕ) =>
+  ∃ I ⊆ S, I.card = p ∧ ∃ J ⊆ S, J.card = t ∧ Disjoint I J ∧ ∀ i ∈ I, ∀ j ∈ J, R j i
+def Folio.Damage.FromGrid.{u_1} : {W : Type u_1} → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (p q : ℕ) =>
+  ∀ {V C : Type} [inst : DecidableEq V] [inst : DecidableEq C] {c : V → V → C} {S : Finset V} {e : C},
+    (∀ (x y : V), c x y = c y x) →
+      Folio.Routes.Block (fun (x y : V) => Folio.Link.Pair c S q x y ∧ c x y ≠ e) S p p → Folio.Link.Protected c S {e} G
+def Folio.Damage.many.{u_1} : {W : Type u_1} → (W → W → Prop) → (r : ℕ) → Fin r × W → Fin r × W → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (r : ℕ) (x y : Fin r × W) => x.1 = y.1 ∧ G x.2 y.2
+def Rainbow.Large.Cyclic.{u_1} : {W : Type u_1} → (W → W → Prop) → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) =>
+  ∃ (X : Finset W), X.Nonempty ∧ ∀ x ∈ X, ∃ y ∈ X, ∃ z ∈ X, y ≠ z ∧ x ≠ y ∧ x ≠ z ∧ G x y ∧ G x z
+def Rainbow.Shared.unionGraph.{u_1} : {W : Type u_1} →
+  (m : ℕ) → (W → W → Prop) → Fin (2 * m + 1) ⊕ W → Fin (2 * m + 1) ⊕ W → Prop :=
+fun {W : Type u_1} (m : ℕ) (G : W → W → Prop) =>
+  Sum.elim
+    (fun (i : Fin (2 * m + 1)) =>
+      Sum.elim (fun (j : Fin (2 * m + 1)) => Rainbow.ChainRate.loose m ↑i ↑j) fun (x : W) => False)
+    fun (x : W) => Sum.elim (fun (x : Fin (2 * m + 1)) => False) (G x)
+def Rainbow.Shared.target : Fin 11 ⊕ Folio.Book.Node 3 → Fin 11 ⊕ Folio.Book.Node 3 → Prop :=
+Rainbow.Shared.unionGraph 5 (Folio.Book.adj 3)
+def Rainbow.Shared.Fresh.{u_1} : {W : Type u_1} → {k n : ℕ} → (Fin n → Fin n → Fin k) → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_1} {k n : ℕ} (c : Fin n → Fin n → Fin k) (G : W → W → Prop) (u f : ℕ) =>
+  ∀ (U : Finset (Fin n)) (F : Finset (Fin k)), U.card ≤ u → F.card ≤ f → Folio.Link.Protected c (Finset.univ \ U) F G
+def Rainbow.Shared.threshold.{u_1} : {W : Type u_1} → ℕ → (W → W → Prop) → [inst : Fintype W] → ℕ → ℕ :=
+fun {W : Type u_1} (m : ℕ) (G : W → W → Prop) [Fintype W] (k : ℕ) =>
+  sInf {N : ℕ | Rainbow.Graph.Universal Finset.univ (Rainbow.Shared.unionGraph m G) k N}
+def Rainbow.Shared.Conclusion.{u_1} : {W : Type u_1} → ℕ → (W → W → Prop) → [inst : Fintype W] → ℕ → ℕ → ℕ → ℝ → Prop :=
+fun {W : Type u_1} (m : ℕ) (G : W → W → Prop) [Fintype W] (k C D : ℕ) (v : ℝ) =>
+  (∃ (n : ℕ),
+      ↑n ≤ v ∧
+        v ≤ ↑C * ↑n ∧
+          ∃ (e : Fin k → ℕ),
+            ∑ i : Fin k, e i = n.choose 2 ∧
+              (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+                ∀ (c : Fin n → Fin n → Fin k),
+                  Rainbow.Matches e c →
+                    Rainbow.Long.Inside c Finset.univ m ∧
+                      Rainbow.Shared.Fresh c G (2 * m + 1) ((2 * m + 1) ^ 2) ∧
+                        Rainbow.Graph.Copy c Finset.univ (Rainbow.Shared.unionGraph m G)) ∧
+    IsLeast {N : ℕ | Rainbow.Graph.Universal Finset.univ (Rainbow.Shared.unionGraph m G) k N}
+        (Rainbow.Shared.threshold m G k) ∧
+      v < ↑C * ↑(Rainbow.Shared.threshold m G k) ∧ ↑(Rainbow.Shared.threshold m G k) ≤ ↑D * v
+def Rainbow.Shared.magnitude : ℕ → ℕ → ℝ :=
+fun (r k : ℕ) => ↑k * ↑k ^ (↑(2 * r + 1))⁻¹
+def Rainbow.Shared.capacity : ℕ → ℕ → ℝ :=
+fun (k s : ℕ) => √(↑k ^ 3 / ↑s)
+def Rainbow.Shared.blend : ℕ → ℕ → ℕ → ℝ :=
+fun (r k s : ℕ) => min (Rainbow.Shared.magnitude r k) (Rainbow.Shared.capacity k s)
+def Rainbow.Shared.mult : ℕ → ℕ → ℕ :=
+fun (r q : ℕ) => Rainbow.Long.coefficient r + Folio.Routes.factor q + 2
+def Rainbow.Shared.fee : ℕ → ℕ → ℕ :=
+fun (r q : ℕ) => 2 * ((r + 1) * Rainbow.Shared.mult r q) + 4
+def Rainbow.Shared.ratio : ℕ → ℕ → ℕ :=
+fun (r q : ℕ) => Rainbow.Shared.fee r q * 2 ^ (4 * r + 2)
+def Rainbow.Shared.startZ : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun (r m p q : ℕ) =>
+  1 + 20 * Rainbow.Shared.ratio r q + Rainbow.Shared.ratio r q ^ r + 4 * p + Folio.Routes.price q p p +
+    4 * (2 * m + 1) ^ 2
+def Rainbow.Shared.startK : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun (r m p q : ℕ) => Rainbow.Shared.fee r q * Rainbow.Shared.base r (Rainbow.Shared.startZ r m p q)
+def Rainbow.Shared.rate : ℕ → ℕ → ℕ :=
+fun (m v : ℕ) => 4 * ((2 * m + 1) ^ 2 + (v + 1) ^ 2)
+def Rainbow.Shared.windowCost : ℕ → ℕ → ℕ :=
+fun (J P : ℕ) => J * P * (20 * J) ^ 2
+Rainbow.Shared.t5_b3_threshold :
+  ∃ (C : ℕ) (D : ℕ) (K : ℕ),
+    1 ≤ C ∧
+      1 ≤ D ∧
+        ∀ k ≥ K,
+          ∃ (g : ℕ),
+            IsLeast {N : ℕ | Rainbow.Graph.Universal Finset.univ Rainbow.Shared.target k N} g ∧
+              ↑k ^ (6 / 5) < ↑C * ↑g ∧ ↑g ≤ ↑D * ↑k ^ (6 / 5)
+Rainbow.Shared.requested_witness :
+  ∃ (C : ℕ) (K : ℕ),
+    1 ≤ C ∧
+      ∀ k ≥ K,
+        ∃ (n : ℕ),
+          ↑n ≤ ↑k ^ (6 / 5) ∧
+            ↑k ^ (6 / 5) ≤ ↑C * ↑n ∧
+              ∃ (e : Fin k → ℕ),
+                ∑ i : Fin k, e i = n.choose 2 ∧
+                  (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+                    ∀ (c : Fin n → Fin n → Fin k),
+                      Rainbow.Matches e c →
+                        Rainbow.Long.Inside c Finset.univ 5 ∧
+                          Rainbow.Shared.Fresh c (Folio.Book.adj 3) 11 15 ∧
+                            Rainbow.Graph.Copy c Finset.univ (Rainbow.Shared.unionGraph 5 (Folio.Book.adj 3))
+Rainbow.Shared.t5_b3 :
+  ∃ (C : ℕ) (D : ℕ) (K : ℕ),
+    1 ≤ C ∧ 1 ≤ D ∧ ∀ k ≥ K, Rainbow.Shared.Conclusion 5 (Folio.Book.adj 3) k C D (↑k ^ (6 / 5))
+Rainbow.Shared.matches_iff {k n : ℕ} {c : Fin n → Fin n → Fin k} {e : Fin k → ℕ} :
+  Rainbow.Matches e c ↔ Folio.Matches e c
+Rainbow.Shared.mass_eq {k n : ℕ} (c : Fin n → Fin n → Fin k) (S : Finset (Fin n)) (B : Finset (Fin k)) :
+  Rainbow.mass c S B = Folio.mass c S B
+Rainbow.Shared.after_damage.{u_1} {W : Type u_1} {G : W → W → Prop} {p q k n b A : ℕ} {c : Fin n → Fin n → Fin k}
+  {e : Fin k → ℕ} (rule : Folio.Damage.FromGrid G p q) (mt : Rainbow.Matches e c) (cap : ∀ (i : Fin k), e i ≤ A)
+  (B : Finset (Fin k)) (small : ∀ i ∈ B, e i ≤ b)
+  (total : (Folio.Routes.factor q + 2) * b ^ 2 ≤ Rainbow.mass c Finset.univ B) (bp : 1 ≤ b) (sq : A ≤ b ^ 2)
+  (na : n ≤ A) (an : A * n ≤ b ^ 3) (room : n ^ 3 ≤ b ^ 4) (big : 4 * p ≤ b) (few : Folio.Routes.price q p p ≤ b)
+  (fit : Folio.Routes.price q p p * n ≤ b ^ 2) (U : Finset (Fin n)) (F : Finset (Fin k)) (hu : 4 * U.card * n ≤ b ^ 2)
+  (hf : 4 * F.card * A ≤ b ^ 2) : Folio.Link.Protected c (Finset.univ \ U) F G
+Rainbow.Shared.finance_at {z k n A : ℕ} (r q : ℕ) (zp : 1 ≤ z)
+  (enough : Rainbow.Shared.fee r q * Rainbow.Shared.base r z ≤ k) (lo : 20 * k ≤ n) (Ap : 0 < A)
+  (square : n ^ 2 = Rainbow.Shared.base r z * A) :
+  ∃ (e : Fin k → ℕ) (B : ℕ → Finset (Fin k)),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        (∀ (i : Fin k), e i ≤ A) ∧
+          ∀ j ≤ r,
+            (B j).card = Rainbow.Shared.mult r q * Rainbow.Shared.base r z ∧
+              ∀ i ∈ B j, e i = Rainbow.Long.amount 1 z r j
+Rainbow.Shared.first_component {r q z k n : ℕ} {c : Fin n → Fin n → Fin k} {e : Fin k → ℕ} (hr : 2 ≤ r) (zp : 1 ≤ z)
+  (hn : n ≤ Rainbow.Shared.order r z) (mt : Rainbow.Matches e c) (cap : ∀ (i : Fin k), e i ≤ Rainbow.Shared.top r z)
+  (B : ℕ → Finset (Fin k))
+  (groups :
+    ∀ j ≤ r,
+      (B j).card = Rainbow.Shared.mult r q * Rainbow.Shared.base r z ∧ ∀ i ∈ B j, e i = Rainbow.Long.amount 1 z r j)
+  (m : ℕ) : m ≤ 2 * r + 1 → Rainbow.Long.Inside c Finset.univ m
+Rainbow.Shared.last_at.{u_1} {W : Type u_1} {G : W → W → Prop} {r p q z k n A : ℕ} {c : Fin n → Fin n → Fin k}
+  {e : Fin k → ℕ} (hr : 2 ≤ r) (zp : 1 ≤ z) (hn : n ≤ Rainbow.Shared.order r z) (mt : Rainbow.Matches e c)
+  (cap : ∀ (i : Fin k), e i ≤ A) (na : n ≤ A) (atop : A ≤ Rainbow.Shared.top r z) (B : Finset (Fin k))
+  (num : B.card = Rainbow.Shared.mult r q * Rainbow.Shared.base r z) (eq : ∀ i ∈ B, e i = Rainbow.Long.amount 1 z r r)
+  (rule : Folio.Damage.FromGrid G p q) (big : 4 * p ≤ z) (few : Folio.Routes.price q p p ≤ z) (U : Finset (Fin n))
+  (F : Finset (Fin k)) (hu : 4 * U.card * n ≤ Rainbow.Shared.base r z ^ 2)
+  (hf : 4 * F.card * A ≤ Rainbow.Shared.base r z ^ 2) : Folio.Link.Protected c (Finset.univ \ U) F G
+Rainbow.Shared.last_component.{u_1} {W : Type u_1} {G : W → W → Prop} {r p q z k n : ℕ} {c : Fin n → Fin n → Fin k}
+  {e : Fin k → ℕ} (hr : 2 ≤ r) (zp : 1 ≤ z) (hn : n = Rainbow.Shared.order r z) (mt : Rainbow.Matches e c)
+  (cap : ∀ (i : Fin k), e i ≤ Rainbow.Shared.top r z) (B : Finset (Fin k))
+  (num : B.card = Rainbow.Shared.mult r q * Rainbow.Shared.base r z) (eq : ∀ i ∈ B, e i = Rainbow.Long.amount 1 z r r)
+  (rule : Folio.Damage.FromGrid G p q) (big : 4 * p ≤ z) (few : Folio.Routes.price q p p ≤ z) (U : Finset (Fin n))
+  (F : Finset (Fin k)) (hu : 4 * U.card ≤ z ^ (4 * r)) (hf : 4 * F.card ≤ z ^ (4 * r - 2)) :
+  Folio.Link.Protected c (Finset.univ \ U) F G
+Rainbow.Shared.combine.{u_1} {W : Type u_1} {G : W → W → Prop} {m k n : ℕ} {c : Fin n → Fin n → Fin k} [Fintype W]
+  (one : Rainbow.Long.Inside c Finset.univ m) (rest : Rainbow.Shared.Fresh c G (2 * m + 1) ((2 * m + 1) ^ 2)) :
+  Rainbow.Graph.Copy c Finset.univ (Rainbow.Shared.unionGraph m G)
+Rainbow.Shared.common.{u_1} {W : Type u_1} {k q r z : ℕ} (hr : 2 ≤ r) (zp : 1 ≤ z)
+  (enough : Rainbow.Shared.fee r q * Rainbow.Shared.base r z ≤ k) (lo : 20 * k ≤ Rainbow.Shared.order r z) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = (Rainbow.Shared.order r z).choose 2 ∧
+      (∃ (c : Fin (Rainbow.Shared.order r z) → Fin (Rainbow.Shared.order r z) → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin (Rainbow.Shared.order r z) → Fin (Rainbow.Shared.order r z) → Fin k),
+          Rainbow.Matches e c →
+            (∀ m ≤ 2 * r + 1, Rainbow.Long.Inside c Finset.univ m) ∧
+              ∀ (G : W → W → Prop) (p : ℕ),
+                Folio.Damage.FromGrid G p q →
+                  4 * p ≤ z →
+                    Folio.Routes.price q p p ≤ z → Rainbow.Shared.Fresh c G (z ^ (4 * r) / 4) (z ^ (4 * r - 2) / 4)
+Rainbow.Shared.round_down {r q k Z : ℕ} (zp : 1 ≤ Z) (hk : Rainbow.Shared.fee r q * Rainbow.Shared.base r Z ≤ k) :
+  ∃ (z : ℕ),
+    Z ≤ z ∧
+      Rainbow.Shared.fee r q * Rainbow.Shared.base r z ≤ k ∧ k ≤ Rainbow.Shared.ratio r q * Rainbow.Shared.base r z
+Rainbow.Shared.between {r q k z : ℕ} (zp : 1 ≤ z) (wide : Rainbow.Shared.ratio r q ^ r ≤ z)
+  (lo : Rainbow.Shared.fee r q * Rainbow.Shared.base r z ≤ k)
+  (hi : k ≤ Rainbow.Shared.ratio r q * Rainbow.Shared.base r z) :
+  ↑(Rainbow.Shared.order r z) ≤ Rainbow.Shared.magnitude r k ∧
+    Rainbow.Shared.magnitude r k ≤ ↑(Rainbow.Shared.ratio r q) ^ 2 * ↑(Rainbow.Shared.order r z) ∧
+      ↑((8 * r + 12) * k * (Rainbow.Shared.ratio r q * z ^ 2)) ≤
+        ↑((8 * r + 12) * Rainbow.Shared.ratio r q) * Rainbow.Shared.magnitude r k
+Rainbow.Shared.law.{u_1} {W : Type u_1} {G : W → W → Prop} {m k p q r : ℕ} [Fintype W]
+  (rule : Folio.Damage.FromGrid G p q) (hr : 2 ≤ r) (lm : 2 * r ≤ m) (um : m ≤ 2 * r + 1)
+  (hk : Rainbow.Shared.startK r m p q ≤ k) :
+  Rainbow.Shared.Conclusion m G k (Rainbow.Shared.ratio r q ^ 2) ((8 * r + 12) * Rainbow.Shared.ratio r q)
+    (Rainbow.Shared.magnitude r k)
+Rainbow.Shared.at_width.{u_1} {W : Type u_1} [Fintype W] {G : W → W → Prop} {m k p q r z y s : ℕ}
+  (rule : Folio.Damage.FromGrid G p q) (hr : 2 ≤ r) (hm : m ≤ 2 * r + 1) (hs : 1 ≤ s) (zp : 1 ≤ z) (big : 4 * p ≤ z)
+  (few : Folio.Routes.price q p p ≤ z) (low : Rainbow.Shared.fee r q * Rainbow.Shared.base r z ≤ k)
+  (high : k ≤ Rainbow.Shared.ratio r q * Rainbow.Shared.base r z) (yp : 20 * Rainbow.Shared.ratio r q ≤ y)
+  (yz : y ≤ z ^ 2) (paid : Rainbow.Shared.rate m (Fintype.card W) * s * y ^ 2 ≤ Rainbow.Shared.base r z) :
+  let n := Rainbow.Shared.base r z * y;
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches e c →
+            Rainbow.Long.Inside c Finset.univ m ∧
+              Rainbow.Shared.Fresh c (Folio.Damage.many G s) (2 * m + 1) ((2 * m + 1) ^ 2)
+Rainbow.Shared.growth.{u_1} {W : Type u_1} [Fintype W] {G : W → W → Prop} {m k p q r s : ℕ}
+  (rule : Folio.Damage.FromGrid G p q) (cy : Rainbow.Large.Cyclic G) (hr : 2 ≤ r) (lm : 2 * r ≤ m) (um : m ≤ 2 * r + 1)
+  (hk : Rainbow.Shared.startK r m p q ≤ k) (hs : 1 ≤ s)
+  (small : Rainbow.Shared.windowCost (Rainbow.Shared.ratio r q) (Rainbow.Shared.rate m (Fintype.card W)) * s ≤ k) :
+  Rainbow.Shared.Conclusion m (Folio.Damage.many G s) k
+    (Rainbow.Shared.lowerCost (Rainbow.Shared.ratio r q) (Rainbow.Shared.rate m (Fintype.card W)))
+    (Rainbow.Shared.upperCost r (Rainbow.Shared.ratio r q)) (Rainbow.Shared.blend r k s)
+Rainbow.Shared.chain_books {m r t : ℕ} (ht : 1 ≤ t) (hr : 2 ≤ r) (lm : 2 * r ≤ m) (um : m ≤ 2 * r + 1) :
+  ∃ (C : ℕ) (D : ℕ) (E : ℕ) (K : ℕ),
+    1 ≤ C ∧
+      1 ≤ D ∧
+        1 ≤ E ∧
+          ∀ k ≥ K,
+            ∀ (s : ℕ),
+              1 ≤ s →
+                E * s ≤ k →
+                  Rainbow.Shared.Conclusion m (Folio.Damage.many (Folio.Book.adj t) s) k C D
+                    (Rainbow.Shared.blend r k s)
+Rainbow.Shared.t5_many_b3 :
+  ∃ (C : ℕ) (D : ℕ) (E : ℕ) (K : ℕ),
+    1 ≤ C ∧
+      1 ≤ D ∧
+        1 ≤ E ∧
+          ∀ k ≥ K,
+            ∀ (s : ℕ),
+              1 ≤ s →
+                E * s ≤ k →
+                  Rainbow.Shared.Conclusion 5 (Folio.Damage.many (Folio.Book.adj 3) s) k C D
+                    (min (↑k ^ (6 / 5)) √(↑k ^ 3 / ↑s))
+Rainbow.Long.hierarchy.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {S : Finset V}
+  {c : V → V → C} {r L R : ℕ} (hr : 2 ≤ r) (pl : 1 ≤ L) (pr : 1 ≤ R) (sn : S.card ≤ Rainbow.Long.scale L R (4 * r + 4))
+  (sc : ∀ (u v : V), c u v = c v u) (all : ∀ (l : C), Rainbow.mass c S {l} ≤ 2 * Rainbow.Long.peak L R r)
+  (B : ℕ → Finset C) (small : ∀ j ≤ r, ∀ l ∈ B j, Rainbow.mass c S {l} ≤ 2 * Rainbow.Long.amount L R r j)
+  (upper :
+    ∀ j ≤ r,
+      Rainbow.mass c S (B j) ≤
+        2 * ((Rainbow.Long.coefficient r + 1) * Rainbow.Long.scale L R (4 * r + 2) * Rainbow.Long.amount L R r j))
+  {e : ℕ} (he : e ≤ 1)
+  (mu :
+    ∀ j ≤ r,
+      e ≤ j →
+        2 * (Rainbow.Long.coefficient r * Rainbow.Long.scale L R (4 * r + 2) * Rainbow.Long.amount L R r j) ≤
+          Rainbow.mass c S (B j))
+  (m : ℕ) : m ≤ 2 * r + 1 - e → Rainbow.Long.Inside c S m
+Rainbow.Cascade.deepUpper {k m r x p : ℕ} (hr : 2 ≤ r) (hm : 2 * r ≤ m) (xp : 1 ≤ x) (fit : x ^ r ≤ k)
+  (px : p ≤ x ^ (2 * r + 1)) : Rainbow.Good m k p ((8 * r + 12) * k * x)
+Folio.Damage.survive_grid.{u_1} {V C : Type} {W : Type u_1} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {B F : Finset C} {Z : V → V → Prop} {b A p q : ℕ} {G : W → W → Prop} [Fintype C]
+  (rule : Folio.Damage.FromGrid G p q) (H : Folio.Caps c S B b A) (cap : S.card ≤ A) (size : A * S.card ≤ b ^ 3)
+  (room : S.card ^ 3 ≤ b ^ 4) (big : 4 * p ≤ b) (few : Folio.Routes.price q p p ≤ b)
+  (fit : Folio.Routes.price q p p * S.card ≤ b ^ 2) (sym : ∀ (x y : V), Z x y ↔ Z y x)
+  (loss : 2 * Folio.Damage.load S (Folio.Damage.spoil c F Z) ≤ b ^ 2)
+  (excess : Folio.Routes.factor q * b ^ 2 + Folio.Damage.load S (Folio.Damage.spoil c F Z) < Folio.mass c S B) :
+  Folio.Damage.hit c S F Z G
+Folio.Book.bookGrid (t : ℕ) : Folio.Damage.FromGrid (Folio.Book.adj t) 1 (2 * t + 2)
+Folio.Damage.packB.{u_1, u_2, u_3} {W : Type u_1} {V : Type u_2} {C : Type u_3} {c : V → V → C} {G : W → W → Prop}
+  {r : ℕ} [Fintype W] [Fintype V] [DecidableEq V] [DecidableEq C] {U₀ : Finset V} {B : Finset C}
+  (hit :
+    ∀ (U : Finset V) (F : Finset C),
+      U.card ≤ (r - 1) * Fintype.card W →
+        F.card ≤ (r - 1) * Fintype.card W ^ 2 → Folio.Link.Protected c (Finset.univ \ (U₀ ∪ U)) (B ∪ F) G) :
+  Folio.Link.Protected c (Finset.univ \ U₀) B (Folio.Damage.many G r)
+Rainbow.Large.many_sqrt.{u_1} {k : ℕ} {W : Type u_1} {G : W → W → Prop} {r : ℕ} [Fintype W]
+  (cy : Rainbow.Large.Cyclic G) (hr : 2 ≤ r) (le : r ≤ k) :
+  Rainbow.Graph.Universal Finset.univ (Folio.Damage.many G r) k (⌈2 * √(↑k ^ 3 / ↑r)⌉₊ + 1)

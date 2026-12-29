@@ -1,0 +1,7 @@
+PASS target 11+5 vertices, 15+7 edges, global collision and separate-witness controls
+PASS K4, 3 labels, 729 realisations and 28 ordered legal quotas, including zero slots
+T5+B3: c=24543810900000000000000001204620, price=7200, factor=145806678002, mult=24543810900000000000145807882624, H=147262865400000000000874847295748, J=150797174169600000000895843630845952, P=628
+Sufficient K has 736 decimal digits. E = 861388847887707633490093673975673384826699720327352839482470926256224458946148255744522370444212257024481689600
+PASS worked example z=10^71, n=10^852, cap=10^994, 2*10^710 zero labels
+PASS 200 boundary constructions, including {'full': 100, 'short': 75} variable-width cases
+PASS integer rounding, residual, endpoints and crossover
