@@ -1,0 +1,365 @@
+def Rainbow.pairs.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → Finset (V × V) :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  {p ∈ S ×ˢ S | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ B}
+def Rainbow.mass.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → ℕ :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  (Rainbow.pairs c S B).card
+def Rainbow.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i
+def Rainbow.Graph.Copy.{u_1, u_2, u_3} : {W : Type u_1} →
+  {V : Type u_2} → {C : Type u_3} → (V → V → C) → Finset W → (W → W → Prop) → Prop :=
+fun {W : Type u_1} {V : Type u_2} {C : Type u_3} (c : V → V → C) (X : Finset W) (G : W → W → Prop) =>
+  ∃ (f : W → V),
+    Set.InjOn f ↑X ∧
+      ∀ x ∈ X, ∀ y ∈ X, G x y → ∀ u ∈ X, ∀ v ∈ X, G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Rainbow.Graph.Universal.{u_1} : {W : Type u_1} → Finset W → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (X : Finset W) (G : W → W → Prop) (k N : ℕ) =>
+  ∀ n ≥ N,
+    ∀ (w : Fin k → ℕ),
+      ∑ i : Fin k, w i = n.choose 2 →
+        ∃ (c : Fin n → Fin n → Fin k),
+          (∀ (x y : Fin n), c x y = c y x) ∧
+            (∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i) ∧ ¬Rainbow.Graph.Copy c X G
+def Rainbow.Crown.Eight.tri : Rainbow.Crown.Eight.P →
+  Rainbow.Crown.Eight.P → Rainbow.Crown.Eight.P → ℕ → Rainbow.Crown.Eight.P :=
+fun (x y z : Rainbow.Crown.Eight.P) (i : ℕ) => if i = 1 then y else if i = 2 then z else x
+def Rainbow.Crown.Eight.e0 : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P) :=
+{(0, 5)}
+def Rainbow.Crown.Eight.e1 : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P) :=
+Rainbow.Crown.Eight.e0 ∪ Rainbow.ringEdges 3 (Rainbow.Crown.Eight.tri 0 1 2)
+def Rainbow.Crown.Eight.e2 : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P) :=
+Rainbow.Crown.Eight.e1 ∪ Rainbow.ringEdges 3 (Rainbow.Crown.Eight.tri 0 3 4)
+def Rainbow.Crown.Eight.e3 : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P) :=
+Rainbow.Crown.Eight.e2 ∪ Rainbow.ringEdges 3 (Rainbow.Crown.Eight.tri 5 6 7)
+def Rainbow.Crown.Eight.graph : Rainbow.Crown.Eight.P → Rainbow.Crown.Eight.P → Prop :=
+fun (x y : Rainbow.Crown.Eight.P) => (x, y) ∈ Rainbow.Crown.Eight.e3 ∨ (y, x) ∈ Rainbow.Crown.Eight.e3
+@[reducible] def Rainbow.Book.Node : ℕ → Type :=
+fun (t : ℕ) => Option (Option (Fin t))
+@[reducible] def Rainbow.Book.l : {t : ℕ} → Rainbow.Book.Node t :=
+fun {t : ℕ} => none
+@[reducible] def Rainbow.Book.r : {t : ℕ} → Rainbow.Book.Node t :=
+fun {t : ℕ} => some none
+@[reducible] def Rainbow.Book.leaf : {t : ℕ} → Fin t → Rainbow.Book.Node t :=
+fun {t : ℕ} (i : Fin t) => some (some i)
+def Rainbow.Book.arc : {t : ℕ} → Rainbow.Book.Node t → Rainbow.Book.Node t → Prop :=
+fun {t : ℕ} (x y : Rainbow.Book.Node t) =>
+  x = Rainbow.Book.l ∧ y = Rainbow.Book.r ∨
+    (∃ (i : Fin t), x = Rainbow.Book.l ∧ y = Rainbow.Book.leaf i) ∨
+      ∃ (i : Fin t), x = Rainbow.Book.r ∧ y = Rainbow.Book.leaf i
+def Rainbow.Book.adj : (t : ℕ) → Rainbow.Book.Node t → Rainbow.Book.Node t → Prop :=
+fun (t : ℕ) (x y : Rainbow.Book.Node t) => Rainbow.Book.arc x y ∨ Rainbow.Book.arc y x
+def Rainbow.Damage.many.{u_1} : {W : Type u_1} → (W → W → Prop) → (r : ℕ) → Fin r × W → Fin r × W → Prop :=
+fun {W : Type u_1} (G : W → W → Prop) (r : ℕ) (x y : Fin r × W) => x.1 = y.1 ∧ G x.2 y.2
+def Rainbow.Overlay.union.{u_1, u_2} : {A : Type u_1} →
+  {B : Type u_2} → (A → A → Prop) → (B → B → Prop) → A ⊕ B → A ⊕ B → Prop :=
+fun {A : Type u_1} {B : Type u_2} (G : A → A → Prop) (H : B → B → Prop) =>
+  Sum.elim (fun (x : A) => Sum.elim (G x) fun (x : B) => False) fun (y : B) => Sum.elim (fun (x : A) => False) (H y)
+def Rainbow.Bridge.sumGraph.{u_1, u_2} : {A : Type u_1} →
+  {B : Type u_2} → (A → A → Prop) → (B → B → Prop) → (m r : ℕ) → Fin m × A ⊕ Fin r × B → Fin m × A ⊕ Fin r × B → Prop :=
+fun {A : Type u_1} {B : Type u_2} (G : A → A → Prop) (H : B → B → Prop) (m r : ℕ) =>
+  Rainbow.Overlay.union (Rainbow.Damage.many G m) (Rainbow.Damage.many H r)
+def Rainbow.Link.Unique.{u_1, u_3, u_4} : {A : Type u_1} →
+  {V : Type u_3} → {C : Type u_4} → (V → V → C) → (A → A → Prop) → (A → V) → Prop :=
+fun {A : Type u_1} {V : Type u_3} {C : Type u_4} (c : V → V → C) (G : A → A → Prop) (f : A → V) =>
+  ∀ (x y : A), G x y → ∀ (u v : A), G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Rainbow.Link.Avoid.{u_1, u_3, u_4} : {A : Type u_1} →
+  {V : Type u_3} → {C : Type u_4} → (V → V → C) → (A → A → Prop) → (A → V) → Finset C → Prop :=
+fun {A : Type u_1} {V : Type u_3} {C : Type u_4} (c : V → V → C) (G : A → A → Prop) (f : A → V) (F : Finset C) =>
+  ∀ (x y : A), G x y → c (f x) (f y) ∉ F
+def Rainbow.Link.Protected.{u_3, u_4, u_5} : {V : Type u_3} →
+  {C : Type u_4} → (V → V → C) → Finset V → Finset C → {W : Type u_5} → (W → W → Prop) → Prop :=
+fun {V : Type u_3} {C : Type u_4} (c : V → V → C) (S : Finset V) (F : Finset C) {W : Type u_5} (K : W → W → Prop) =>
+  ∃ (k : W → V), Function.Injective k ∧ (∀ (i : W), k i ∈ S) ∧ Rainbow.Link.Unique c K k ∧ Rainbow.Link.Avoid c K k F
+def Rainbow.Overlay.Fresh.{u_1} : {k n : ℕ} →
+  {A : Type u_1} → (Fin n → Fin n → Fin k) → (A → A → Prop) → ℕ → ℕ → Prop :=
+fun {k n : ℕ} {A : Type u_1} (c : Fin n → Fin n → Fin k) (G : A → A → Prop) (u v : ℕ) =>
+  ∀ (U : Finset (Fin n)) (F : Finset (Fin k)), U.card ≤ u → F.card ≤ v → Rainbow.Link.Protected c (Finset.univ \ U) F G
+def Rainbow.Overlay.Stock.{u_1} : {A : Type u_1} → (A → A → Prop) → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {A : Type u_1} (G : A → A → Prop) (p n u v : ℕ) =>
+  ∃ (e : Fin p → ℕ),
+    ∑ i : Fin p, e i = n.choose 2 ∧ ∀ (c : Fin n → Fin n → Fin p), Rainbow.Matches e c → Rainbow.Overlay.Fresh c G u v
+def Rainbow.Overlay.Failure.{u_1} : {A : Type u_1} → (A → A → Prop) → [inst : Fintype A] → ℕ → ℕ → Prop :=
+fun {A : Type u_1} (G : A → A → Prop) [Fintype A] (k n : ℕ) =>
+  ∃ (w : Fin k → ℕ),
+    ∑ i : Fin k, w i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c) ∧
+        ∀ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c → Rainbow.Graph.Copy c Finset.univ G
+def Rainbow.RootCycle.{u_1, u_2} : {V : Type u_1} → {C : Type u_2} → (V → V → C) → Finset V → Finset C → V → ℕ → Prop :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (F : Finset C) (v : V) (l : ℕ) =>
+  ∃ (f : ℕ → V),
+    f 0 = v ∧
+      f l = f 0 ∧
+        Set.InjOn f ↑(Finset.range l) ∧
+          Set.InjOn (fun (i : ℕ) => c (f i) (f (i + 1))) ↑(Finset.range l) ∧ ∀ i < l, f i ∈ S ∧ c (f i) (f (i + 1)) ∉ F
+def Rainbow.RootSupply.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → (V → V → C) → Finset V → V → ℕ → Prop :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] (c : V → V → C) (S : Finset V) (v : V) (h : ℕ) =>
+  ∀ (U : Finset V) (F : Finset C),
+    U.card ≤ h → F.card ≤ h → v ∉ U → ∀ (l : ℕ), 3 ≤ l → l ≤ h → Rainbow.RootCycle c (S \ U) F v l
+def Rainbow.abundant.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → (V → V → C) → Finset V → ℕ → Finset V :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] (c : V → V → C) (S : Finset V) (h : ℕ) =>
+  {v ∈ S | Rainbow.RootSupply c S v h}
+def Rainbow.FinishAt.{u_1, u_2} : {V : Type u_1} → {C : Type u_2} → (V → V → C) → Finset V → V → ℕ → V → Prop :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (T : Finset V) (w : V) (h : ℕ) (y : V) =>
+  ∀ (U : Finset V) (F : Finset C), U.card ≤ h → F.card ≤ h → ∃ x ∈ T, x ∉ U ∧ c y x ∉ F ∧ c w x ∉ F ∧ c y x ≠ c w x
+def Rainbow.Crown.good.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → (V → V → C) → Finset V → Finset V → V → ℕ → Finset V :=
+fun {V : Type u_1} {C : Type u_2} (c : V → V → C) (Y Z : Finset V) (w : V) (h : ℕ) =>
+  Finset.filter (Rainbow.FinishAt c Z w h) Y
+structure Rainbow.ChainRate.Sizes (n a b d A : ℕ) : Prop
+number of parameters: 5
+fields:
+  Rainbow.ChainRate.Sizes.ap : 1 ≤ a
+  Rainbow.ChainRate.Sizes.ab : a ≤ b
+  Rainbow.ChainRate.Sizes.ad : a ≤ d
+  Rainbow.ChainRate.Sizes.ba : b ≤ A
+  Rainbow.ChainRate.Sizes.da : d ≤ A
+  Rainbow.ChainRate.Sizes.cap : A ≤ d ^ 2
+  Rainbow.ChainRate.Sizes.cap' : A ≤ b ^ 2
+  Rainbow.ChainRate.Sizes.order : n ≤ A
+  Rainbow.ChainRate.Sizes.med : n ^ 2 * b ≤ b ^ 4
+  Rainbow.ChainRate.Sizes.tiny : n ^ 2 * a ≤ d ^ 4
+  Rainbow.ChainRate.Sizes.ds : d ^ 2 ≤ 4 * b * a
+  Rainbow.ChainRate.Sizes.width : a * n ≤ b ^ 2
+  Rainbow.ChainRate.Sizes.logs : ↑A * (1 + Real.log ↑n) ≤ ↑b * ↑a
+constructor:
+  Rainbow.ChainRate.Sizes.mk {n a b d A : ℕ} (ap : 1 ≤ a) (ab : a ≤ b) (ad : a ≤ d) (ba : b ≤ A) (da : d ≤ A)
+    (cap : A ≤ d ^ 2) (cap' : A ≤ b ^ 2) (order : n ≤ A) (med : n ^ 2 * b ≤ b ^ 4) (tiny : n ^ 2 * a ≤ d ^ 4)
+    (ds : d ^ 2 ≤ 4 * b * a) (width : a * n ≤ b ^ 2) (logs : ↑A * (1 + Real.log ↑n) ≤ ↑b * ↑a) :
+    Rainbow.ChainRate.Sizes n a b d A
+def Rainbow.Dual.Seed.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → ℕ → Prop :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (F : Finset C)
+    (h : ℕ) =>
+  ∃ w ∈ S,
+    Rainbow.RootSupply c S w h ∧ ∃ y ∈ S, w ≠ y ∧ c w y ∉ F ∧ Rainbow.RootCycle c (S \ {w}) (insert (c w y) F) y 3
+structure Rainbow.Dual.Chart.{u_1, u_2} {V : Type u_1} {C : Type u_2} (c : V → V → C) (S : Finset V) (F : Finset C)
+  (X : Finset Rainbow.Crown.Eight.P) (E : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P))
+  (f : Rainbow.Crown.Eight.P → V) : Prop
+number of parameters: 8
+fields:
+  Rainbow.Dual.Chart.loc : ∀ x ∈ X, f x ∈ S
+  Rainbow.Dual.Chart.inj : Set.InjOn f ↑X
+  Rainbow.Dual.Chart.cols : Set.InjOn (Rainbow.tint c f) ↑E
+  Rainbow.Dual.Chart.clean : ∀ e ∈ E, Rainbow.tint c f e ∉ F
+constructor:
+  Rainbow.Dual.Chart.mk.{u_1, u_2} {V : Type u_1} {C : Type u_2} {c : V → V → C} {S : Finset V} {F : Finset C}
+    {X : Finset Rainbow.Crown.Eight.P} {E : Finset (Rainbow.Crown.Eight.P × Rainbow.Crown.Eight.P)}
+    {f : Rainbow.Crown.Eight.P → V} (loc : ∀ x ∈ X, f x ∈ S) (inj : Set.InjOn f ↑X)
+    (cols : Set.InjOn (Rainbow.tint c f) ↑E) (clean : ∀ e ∈ E, Rainbow.tint c f e ∉ F) : Rainbow.Dual.Chart c S F X E f
+def Rainbow.Dual.outsideCost : ℕ → ℕ :=
+fun (h : ℕ) =>
+  4 * Rainbow.Layer.crown_quadratic (Rainbow.crown_rootRate h) +
+    Rainbow.Layer.crown_logarithmic (Rainbow.crown_rootRate h)
+def Rainbow.Dual.bill : ℕ → ℕ :=
+fun (h : ℕ) => Rainbow.Dual.outsideCost h + 8 * (4 * h + Rainbow.Crown.cost h * (2 * h + 1)) + 5
+def Rainbow.Dual.window : ℕ → ℕ → ℝ :=
+fun (k r : ℕ) => min (Rainbow.ChainRate.rate k) √(↑k ^ 3 / ↑r)
+def Rainbow.Dual.Together.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [inst : Fintype X] → [inst : Fintype Y] → (X → X → Prop) → (Y → Y → Prop) → ℕ → ℕ → Prop :=
+fun {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] (G : X → X → Prop) (H : Y → Y → Prop) (k n : ℕ) =>
+  ∃ (w : Fin k → ℕ),
+    ∑ i : Fin k, w i = n.choose 2 ∧
+      (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c) ∧
+        ∀ (c : Fin n → Fin n → Fin k),
+          Rainbow.Matches w c →
+            Rainbow.Graph.Copy c Finset.univ G ∧
+              Rainbow.Overlay.Fresh c H (Fintype.card X) (Fintype.card X ^ 2) ∧
+                Rainbow.Graph.Copy c Finset.univ (Rainbow.Overlay.union G H)
+def Rainbow.Dual.target : Rainbow.Dual.Vertex → Rainbow.Dual.Vertex → Prop :=
+Rainbow.Bridge.sumGraph Rainbow.Crown.Eight.graph (Rainbow.Book.adj 3) 2 1
+def Rainbow.Dual.scaleD : ℕ → ℝ :=
+fun (k : ℕ) => (↑k ^ 4 / Real.log ↑k) ^ (1 / 3)
+@[reducible] def Rainbow.Dual.Vertex : Type :=
+Fin 2 × Rainbow.Crown.Eight.P ⊕ Fin 1 × Rainbow.Book.Node 3
+def Rainbow.Dual.code : Rainbow.Dual.Vertex → Fin 21 :=
+Sum.elim (fun (z : Fin 2 × Rainbow.Crown.Eight.P) => ⟨8 * ↑z.1 + ↑z.2, ⋯⟩) fun (z : Fin 1 × Rainbow.Book.Node 3) =>
+  Option.elim z.2 16 fun (j : Option (Fin 3)) => j.elim 17 fun (i : Fin 3) => ⟨18 + ↑i, ⋯⟩
+def Rainbow.Dual.edges21 : Finset (Fin 21 × Fin 21) :=
+{(0, 1), (0, 2), (1, 2), (0, 3), (0, 4), (3, 4), (0, 5), (5, 6), (5, 7), (6, 7), (8, 9), (8, 10), (9, 10), (8, 11),
+  (8, 12), (11, 12), (8, 13), (13, 14), (13, 15), (14, 15), (16, 17), (16, 18), (17, 18), (16, 19), (17, 19), (16, 20),
+  (17, 20)}
+def Rainbow.Dual.G21 : Fin 21 → Fin 21 → Prop :=
+fun (x y : Fin 21) => (x, y) ∈ Rainbow.Dual.edges21 ∨ (y, x) ∈ Rainbow.Dual.edges21
+Rainbow.Dual.inside.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {F : Finset C} {v w : V} {h : ℕ} (no : ¬Rainbow.Dual.Seed c S F h) (hf : F.card + 2 ≤ h) (hh : 3 ≤ h)
+  (hv : v ∈ Rainbow.abundant c S h) (hw : w ∈ Rainbow.abundant c S h) (ne : w ≠ v) : c w v ∈ F
+Rainbow.Dual.column.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {D F : Finset C} {v w y : V} {h d A : ℕ} (H : Rainbow.Caps c S D d A) (no : ¬Rainbow.Dual.Seed c S F h)
+  (hf : F.card + 2 ≤ h) (hh : 3 ≤ h) (ok : ∀ i ∈ D, i ∉ F) (hv : v ∈ Rainbow.abundant c S h)
+  (hy : y ∈ Rainbow.Crown.good c (Rainbow.nbr c S D v) (Rainbow.nbr c S D v) v h) (hw : w ∈ Rainbow.abundant c S h) :
+  w ∈ Rainbow.nbr c S {c v y} y ∪ Rainbow.nbr c S F y
+Rainbow.Dual.root_bound.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S R : Finset V} {D F : Finset C} {h d A : ℕ} (H : Rainbow.Caps c S D d A) (no : ¬Rainbow.Dual.Seed c S F h)
+  (hf : F.card + 2 ≤ h) (hh : 3 ≤ h) (eq : R = Rainbow.abundant c S h) : R.card ≤ (2 * h + 1) * d
+Rainbow.Dual.root_rows.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S R : Finset V} {D F : Finset C} {h d A a : ℕ} (H : Rainbow.Caps c S D d A) (no : ¬Rainbow.Dual.Seed c S F h)
+  (hf : F.card + 2 ≤ h) (hh : 3 ≤ h) (ok : ∀ i ∈ D, i ∉ F) (tiny : ∀ i ∈ D, Rainbow.mass c S {i} ≤ 2 * a)
+  (eq : R = Rainbow.abundant c S h) (big : 2 * a < R.card) :
+  ∑ v ∈ R, (Rainbow.nbr c S D v).card ≤ (4 * h + Rainbow.Crown.cost h * (2 * h + 1)) * d ^ 2
+Rainbow.Dual.draw.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {F : Finset C} {h : ℕ} (sym : ∀ (x y : V), c x y = c y x) (seed : Rainbow.Dual.Seed c S F h)
+  (hf : F.card + 10 ≤ h) : Rainbow.Link.Protected c S F Rainbow.Crown.Eight.graph
+Rainbow.Dual.stock_at {k n N a b d s : ℕ} (sz : Rainbow.ChainRate.Sizes N a b d (N ^ 2 / k + 1)) (hk : 1 ≤ k)
+  (lo : 2 * k ≤ n) (lim : n ≤ N) (bk : b ≤ k) (save : (Rainbow.Dual.bill (s + 10) + 10 * s) * b < k / 4) :
+  Rainbow.Overlay.Stock Rainbow.Crown.Eight.graph k n s s
+Rainbow.Dual.robust_interval (s : ℕ) :
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        2 * k ≤ ⌊Rainbow.ChainRate.rate k / ↑L⌋₊ ∧
+          ∀ (n : ℕ),
+            2 * k ≤ n → n ≤ ⌊Rainbow.ChainRate.rate k / ↑L⌋₊ → Rainbow.Overlay.Stock Rainbow.Crown.Eight.graph k n s s
+Rainbow.Dual.repeated_stock (m s : ℕ) :
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        2 * k ≤ ⌊Rainbow.ChainRate.rate k / ↑L⌋₊ ∧
+          ∀ (n : ℕ),
+            2 * k ≤ n →
+              n ≤ ⌊Rainbow.ChainRate.rate k / ↑L⌋₊ →
+                Rainbow.Overlay.Stock (Rainbow.Damage.many Rainbow.Crown.Eight.graph m) k n s s
+Rainbow.Dual.repeated_top (m : ℕ) (hm : 2 ≤ m) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ (N : ℕ),
+      IsLeast {i : ℕ | Rainbow.Graph.Universal Finset.univ (Rainbow.Damage.many Rainbow.Crown.Eight.graph m) k i} N ∧
+        ↑N ≤ 131 * Rainbow.ChainRate.rate k
+Rainbow.Dual.plain (m : ℕ) (hm : 2 ≤ m) :
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        Rainbow.Overlay.Failure (Rainbow.Damage.many Rainbow.Crown.Eight.graph m) k ⌊Rainbow.ChainRate.rate k / ↑L⌋₊ ∧
+          ∃ (N : ℕ),
+            IsLeast {i : ℕ | Rainbow.Graph.Universal Finset.univ (Rainbow.Damage.many Rainbow.Crown.Eight.graph m) k i}
+                N ∧
+              Rainbow.ChainRate.rate k / ↑L < ↑N ∧ ↑N ≤ 131 * Rainbow.ChainRate.rate k
+Rainbow.Dual.literal_eight :
+  Rainbow.Crown.Eight.e3 = {(0, 5), (0, 1), (1, 2), (2, 0), (0, 3), (3, 4), (4, 0), (5, 6), (6, 7), (7, 5)}
+Rainbow.Dual.literal_book (x y : Rainbow.Book.Node 3) :
+  Rainbow.Book.adj 3 x y ↔ x ≠ y ∧ (x = Rainbow.Book.l ∨ x = Rainbow.Book.r ∨ y = Rainbow.Book.l ∨ y = Rainbow.Book.r)
+Rainbow.Dual.literal_union :
+  (∀ (i j : Fin 2) (x y : Rainbow.Crown.Eight.P),
+      Rainbow.Dual.target (Sum.inl (i, x)) (Sum.inl (j, y)) ↔ i = j ∧ Rainbow.Crown.Eight.graph x y) ∧
+    (∀ (i j : Fin 1) (x y : Rainbow.Book.Node 3),
+        Rainbow.Dual.target (Sum.inr (i, x)) (Sum.inr (j, y)) ↔ Rainbow.Book.adj 3 x y) ∧
+      ∀ (x : Fin 2 × Rainbow.Crown.Eight.P) (y : Fin 1 × Rainbow.Book.Node 3),
+        ¬Rainbow.Dual.target (Sum.inl x) (Sum.inr y) ∧ ¬Rainbow.Dual.target (Sum.inr y) (Sum.inl x)
+Rainbow.Dual.exact_order :
+  ∃ (J : ℕ) (K : ℕ),
+    0 < J ∧
+      1 ≤ K ∧
+        ∀ k ≥ K,
+          let n := ⌊Rainbow.Dual.scaleD k / ↑J⌋₊;
+          2 * k ≤ n ∧
+            (∃ (w : Fin k → ℕ),
+                ∑ i : Fin k, w i = n.choose 2 ∧
+                  (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches w c) ∧
+                    ∀ (c : Fin n → Fin n → Fin k),
+                      Rainbow.Matches w c →
+                        Rainbow.Graph.Copy c Finset.univ (Rainbow.Damage.many Rainbow.Crown.Eight.graph 2) ∧
+                          Rainbow.Overlay.Fresh c (Rainbow.Damage.many (Rainbow.Book.adj 3) 1) 16 256 ∧
+                            Rainbow.Graph.Copy c Finset.univ Rainbow.Dual.target) ∧
+              ∃ (M : ℕ) (N : ℕ),
+                IsLeast
+                    {i : ℕ | Rainbow.Graph.Universal Finset.univ (Rainbow.Damage.many Rainbow.Crown.Eight.graph 2) k i}
+                    M ∧
+                  IsLeast {i : ℕ | Rainbow.Graph.Universal Finset.univ Rainbow.Dual.target k i} N ∧
+                    n < N ∧
+                      N ≤ M ∧
+                        Rainbow.Dual.scaleD k / ↑J < ↑N ∧
+                          ↑M ≤ 131 * Rainbow.Dual.scaleD k ∧ ↑N ≤ 131 * Rainbow.Dual.scaleD k ∧ M < 131 * J * N
+Rainbow.Dual.outside.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {D : Finset C} {h b d A a : ℕ} (H : Rainbow.Caps c S D d A) (hh : 3 ≤ h)
+  (tiny : ∀ i ∈ D, Rainbow.mass c S {i} ≤ 2 * a) (da : d ≤ A) (nA : S.card ≤ A) (ns : S.card ^ 2 * a ≤ d ^ 4)
+  (ds : d ^ 2 ≤ 4 * b * a) (logs : ↑A * (1 + Real.log ↑S.card) ≤ ↑b * ↑a) :
+  Rainbow.mass c S D ≤ Rainbow.Dual.outsideCost h * b * a + 2 * ∑ v ∈ Rainbow.abundant c S h, (Rainbow.nbr c S D v).card
+Rainbow.Dual.force_seed.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C}
+  {S : Finset V} {D B F : Finset C} {h n b d A a : ℕ} (H : Rainbow.Caps c S B b A) (hh : 3 ≤ h)
+  (small : ∀ i ∈ D, Rainbow.mass c S {i} ≤ 2 * a) (sz : Rainbow.ChainRate.Sizes n a b d A) (size : S.card ≤ n)
+  (hf : F.card + 2 ≤ h) (ok : ∀ i ∈ D, i ∉ F) (many : Rainbow.Dual.bill h * b * b < Rainbow.mass c S B)
+  (many' : Rainbow.Dual.bill h * b * a < Rainbow.mass c S D) : Rainbow.Dual.Seed c S F h
+Rainbow.Dual.rate_cube {k : ℕ} (reg : Rainbow.ChainRate.Regular k) : Rainbow.ChainRate.rate k ^ 3 * Real.log ↑k = ↑k ^ 4
+Rainbow.Dual.le_cube {k : ℕ} (reg : Rainbow.ChainRate.Regular k) : Rainbow.ChainRate.rate k ≤ Rainbow.cubeScale k
+Rainbow.Dual.half {k p : ℕ} (reg : Rainbow.ChainRate.Regular k) (small : Rainbow.ChainRate.Regular p) (pk : p ≤ k)
+  (kp : k ≤ 3 * p) : Rainbow.ChainRate.rate k ≤ 6 * Rainbow.ChainRate.rate p
+Rainbow.Dual.one_book {k : ℕ} (reg : Rainbow.ChainRate.Regular k) : Rainbow.Dual.window k 1 = Rainbow.ChainRate.rate k
+Rainbow.Dual.room {k J r : ℕ} (reg : Rainbow.ChainRate.Regular k) (jp : 0 < J) (hu : 2 * ↑J ≤ Rainbow.ChainRate.unit k)
+  (hk : (2 * J) ^ 3 ≤ k) (rp : 1 ≤ r) (few : r * (2 * J) ^ 2 ≤ k) :
+  let n := ⌊Rainbow.Dual.window k r / ↑J⌋₊;
+  2 * k ≤ n ∧ n ^ 3 * J ^ 3 ≤ k ^ 4 ∧ r * J ^ 2 * n ^ 2 ≤ k ^ 3
+Rainbow.Dual.use_half {k J r L : ℕ} (reg : Rainbow.ChainRate.Regular k) (small : Rainbow.ChainRate.Regular (k / 2))
+  (lp : 0 < L) (allow : 6 * L ≤ J) : ⌊Rainbow.Dual.window k r / ↑J⌋₊ ≤ ⌊Rainbow.ChainRate.rate (k / 2) / ↑L⌋₊
+Rainbow.Dual.rim.{u_1, u_2} {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] {c : V → V → C} {T : Finset V}
+  {v y z : V} {F : Finset C} (sym : ∀ (x y : V), c x y = c y x) (hv : v ∈ T) (hy : y ∈ T) (hz : z ∈ T) (yv : y ≠ v)
+  (yz : y ≠ z) (vz : v ≠ z) (a : c v y ∉ F) (d : c v z ∉ insert (c v y) F) (e : c y z ∉ insert (c v y) F)
+  (diff : c y z ≠ c v z) : Rainbow.RootCycle c T F y 3
+Rainbow.Dual.together_of_joint.{u_1, u_2} {k n : ℕ} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y]
+  {G : X → X → Prop} {H : Y → Y → Prop} (h : Rainbow.Overlay.Joint G H k n 0 0 (Fintype.card X) (Fintype.card X ^ 2)) :
+  Rainbow.Dual.Together G H k n
+Rainbow.Dual.Together.bad.{u_1, u_2} {k n : ℕ} {X : Type u_1} {Y : Type u_2} [Fintype X] [Fintype Y] {G : X → X → Prop}
+  {H : Y → Y → Prop} (h : Rainbow.Dual.Together G H k n) : Rainbow.Overlay.Failure (Rainbow.Overlay.union G H) k n
+Rainbow.Dual.lower (m t : ℕ) :
+  ∃ (J : ℕ),
+    0 < J ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∀ (r : ℕ),
+          1 ≤ r →
+            r * (2 * J) ^ 2 ≤ k →
+              let n := ⌊Rainbow.Dual.window k r / ↑J⌋₊;
+              2 * k ≤ n ∧
+                Rainbow.Dual.Together (Rainbow.Damage.many Rainbow.Crown.Eight.graph m)
+                  (Rainbow.Damage.many (Rainbow.Book.adj t) r) k n
+Rainbow.Dual.upper {t m : ℕ} (hm : 2 ≤ m) (ht : 1 ≤ t) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (r : ℕ),
+      1 ≤ r →
+        r ≤ k →
+          ∃ (N : ℕ),
+            Rainbow.Graph.Universal Finset.univ
+                (Rainbow.Bridge.sumGraph Rainbow.Crown.Eight.graph (Rainbow.Book.adj t) m r) k N ∧
+              ↑N ≤ 131 * Rainbow.Dual.window k r
+Rainbow.Dual.law (m t : ℕ) (hm : 2 ≤ m) (ht : 1 ≤ t) :
+  ∃ (J : ℕ) (K : ℕ),
+    0 < J ∧
+      (2 * J) ^ 2 ≤ K ∧
+        ∀ k ≥ K,
+          ∀ (r : ℕ),
+            1 ≤ r →
+              r * (2 * J) ^ 2 ≤ k →
+                let n := ⌊Rainbow.Dual.window k r / ↑J⌋₊;
+                2 * k ≤ n ∧
+                  Rainbow.Dual.Together (Rainbow.Damage.many Rainbow.Crown.Eight.graph m)
+                      (Rainbow.Damage.many (Rainbow.Book.adj t) r) k n ∧
+                    ∃ (N : ℕ),
+                      IsLeast
+                          {i : ℕ |
+                            Rainbow.Graph.Universal Finset.univ
+                              (Rainbow.Bridge.sumGraph Rainbow.Crown.Eight.graph (Rainbow.Book.adj t) m r) k i}
+                          N ∧
+                        n < N ∧ Rainbow.Dual.window k r / ↑J < ↑N ∧ ↑N ≤ 131 * Rainbow.Dual.window k r
+Rainbow.Dual.bijective : Function.Bijective Rainbow.Dual.code
+Rainbow.Dual.count_edges : Rainbow.Dual.edges21.card = 27 ∧ Rainbow.Graph.Oriented Rainbow.Dual.edges21
+Rainbow.Dual.adjacency (x y : Rainbow.Dual.Vertex) :
+  Rainbow.Dual.target x y ↔ Rainbow.Dual.G21 (Rainbow.Dual.code x) (Rainbow.Dual.code y)
+Rainbow.Dual.copies_iff.{u_1, u_2} {V : Type u_1} {C : Type u_2} {c : V → V → C} :
+  Rainbow.Graph.Copy c Finset.univ Rainbow.Dual.target ↔ Rainbow.Graph.Copy c Finset.univ Rainbow.Dual.G21
+Rainbow.Dual.all_colours.{u_1, u_2} {V : Type u_1} {C : Type u_2} {c : V → V → C} (sym : ∀ (x y : V), c x y = c y x) :
+  Rainbow.Graph.Copy c Finset.univ Rainbow.Dual.target ↔
+    ∃ (f : Fin 21 → V), Function.Injective f ∧ Set.InjOn (Rainbow.tint c f) ↑Rainbow.Dual.edges21
+Rainbow.Dual.tails_iff (k N : ℕ) :
+  Rainbow.Graph.Universal Finset.univ Rainbow.Dual.target k N ↔ Rainbow.Graph.Universal Finset.univ Rainbow.Dual.G21 k N
+Rainbow.Dual.numbered :
+  ∃ (J : ℕ) (K : ℕ),
+    0 < J ∧
+      1 ≤ K ∧
+        ∀ k ≥ K,
+          let n := ⌊Rainbow.Dual.scaleD k / ↑J⌋₊;
+          Rainbow.Overlay.Failure Rainbow.Dual.G21 k n ∧
+            ∃ (N : ℕ),
+              IsLeast {i : ℕ | Rainbow.Graph.Universal Finset.univ Rainbow.Dual.G21 k i} N ∧
+                n < N ∧ Rainbow.Dual.scaleD k / ↑J < ↑N ∧ ↑N ≤ 131 * Rainbow.Dual.scaleD k

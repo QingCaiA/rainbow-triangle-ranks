@@ -1,0 +1,2652 @@
+{
+ "guards": {
+  "scope": {
+   "mode": "guards",
+   "context": "四个相异点 w,v,y,z，w 作可用根。禁色零。局部考察桥 wy 与远端三角形 vyz。仅为边色逻辑试算。",
+   "names": [
+    "缺少指定组合",
+    "起边清洁",
+    "两边补成",
+    "避开桥色",
+    "列锁定"
+   ],
+   "conclusion": "列锁定",
+   "width": 4,
+   "train": [
+    [
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "hold": [
+    [
+     0,
+     1,
+     1,
+     1,
+     0
+    ]
+   ]
+  },
+  "MathModules": {
+   "mode": "guards",
+   "context": "四个相异点 w,v,y,z，w 作可用根。禁色零。局部考察桥 wy 与远端三角形 vyz。仅为边色逻辑试算。",
+   "digest": "87b0121a9dcfb769aa1dbca447495c540827031fd29ba1f502a7827a7393c4af",
+   "tested": 15,
+   "empty": 0,
+   "removed_on_hold": 1,
+   "kept": 1,
+   "candidates": [
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "out": "列锁定",
+     "training_support": 1,
+     "hold_support": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "needs": [
+      "缺少指定组合"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "hold",
+     "index": 0,
+     "witness": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "MathAtlas": {
+   "mode": "guards",
+   "context": "四个相异点 w,v,y,z，w 作可用根。禁色零。局部考察桥 wy 与远端三角形 vyz。仅为边色逻辑试算。",
+   "digest": "87b0121a9dcfb769aa1dbca447495c540827031fd29ba1f502a7827a7393c4af",
+   "tested": 15,
+   "empty": 0,
+   "removed_on_hold": 1,
+   "kept": 1,
+   "candidates": [
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "out": "列锁定",
+     "training_support": 1,
+     "hold_support": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "needs": [
+      "缺少指定组合"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "hold",
+     "index": 0,
+     "witness": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "AgentAtlas": {
+   "rev": 73,
+   "mode": "guards",
+   "context": "四个相异点 w,v,y,z，w 作可用根。禁色零。局部考察桥 wy 与远端三角形 vyz。仅为边色逻辑试算。",
+   "digest": "87b0121a9dcfb769aa1dbca447495c540827031fd29ba1f502a7827a7393c4af",
+   "tested": 15,
+   "empty": 0,
+   "removed_on_hold": 1,
+   "kept": 1,
+   "candidates": [
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "out": "列锁定",
+     "training_support": 1,
+     "hold_support": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "needs": [
+      "缺少指定组合"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 5,
+     "witness": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 1,
+     "witness": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "两边补成"
+     ],
+     "set": "train",
+     "index": 12,
+     "witness": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "起边清洁",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 9,
+     "witness": [
+      1,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "缺少指定组合",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "train",
+     "index": 6,
+     "witness": [
+      1,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "needs": [
+      "起边清洁",
+      "两边补成",
+      "避开桥色"
+     ],
+     "set": "hold",
+     "index": 0,
+     "witness": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  }
+ },
+ "rows": [
+  {
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "test": [
+    4,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "test": [
+    4,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "test": [
+    4,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "test": [
+    4,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "test": [
+    4,
+    0,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "test": [
+    4,
+    0,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "facts": [
+    1,
+    0,
+    1,
+    1,
+    0
+   ],
+   "test": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "test": [
+    4,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "test": [
+    4,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "test": [
+    4,
+    1,
+    0,
+    0,
+    2
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "test": [
+    4,
+    1,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "test": [
+    4,
+    1,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "facts": [
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "test": [
+    4,
+    1,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "facts": [
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "test": [
+    5,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "independent": {
+  "scope": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "types": {
+    "甲": "表",
+    "乙": "表",
+    "合": "表",
+    "预算": "条件"
+   },
+   "slots": {
+    "向量": "表"
+   },
+   "given": [
+    "双图 甲",
+    "耐损书 乙"
+   ],
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "rules": [
+    {
+     "out": "双图 合",
+     "needs": [
+      "双图 甲",
+      "细分 预算"
+     ],
+     "source": "合并编号的逆向提升"
+    },
+    {
+     "out": "耐损书 合",
+     "needs": [
+      "耐损书 乙",
+      "细分 预算"
+     ],
+     "source": "同一细分且禁色取像"
+    }
+   ]
+  },
+  "MathModules": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "55ea15cce08058cee7b3d3e1b3346c3a90a4543d5f8f82e58897582c6295d94a",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [],
+   "witness_conflict": true,
+   "diagnosis": "分别可达的目标之间没有共同赋值。需补联合构造或同一性证据。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "细分 预算"
+     ],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 合": "conditional",
+      "耐损书 合": "conditional"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "MathAtlas": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "55ea15cce08058cee7b3d3e1b3346c3a90a4543d5f8f82e58897582c6295d94a",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [],
+   "witness_conflict": true,
+   "diagnosis": "分别可达的目标之间没有共同赋值。需补联合构造或同一性证据。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "细分 预算"
+     ],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 合": "conditional",
+      "耐损书 合": "conditional"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "AgentAtlas": {
+   "rev": 73,
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "55ea15cce08058cee7b3d3e1b3346c3a90a4543d5f8f82e58897582c6295d94a",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [],
+   "witness_conflict": true,
+   "diagnosis": "分别可达的目标之间没有共同赋值。需补联合构造或同一性证据。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "细分 预算"
+     ],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "missing"
+       },
+       "state": "conditional"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 合": "conditional",
+      "耐损书 合": "conditional"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  }
+ },
+ "joint": {
+  "scope": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "types": {
+    "甲": "表",
+    "乙": "表",
+    "合": "表",
+    "预算": "条件"
+   },
+   "slots": {
+    "向量": "表"
+   },
+   "given": [
+    "双图 甲",
+    "耐损书 乙",
+    "细分 预算"
+   ],
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "rules": [
+    {
+     "out": "双图 合",
+     "needs": [
+      "双图 甲",
+      "细分 预算"
+     ],
+     "source": "合并编号的逆向提升"
+    },
+    {
+     "out": "耐损书 合",
+     "needs": [
+      "耐损书 乙",
+      "细分 预算"
+     ],
+     "source": "同一细分且禁色取像"
+    }
+   ]
+  },
+  "MathModules": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "c2f19afb6ef45a0a82a1d2e21d347581466cef094ac6b0b39af0ef7c36d1f7a6",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "合"
+      },
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      },
+      {
+       "向量": "合"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [
+    {
+     "向量": "合"
+    }
+   ],
+   "witness_conflict": false,
+   "diagnosis": "存在共同赋值，仍须核对引用和前提。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "细分 预算",
+      "耐损书 乙"
+     ],
+     "derived": [
+      "双图 合",
+      "耐损书 合"
+     ],
+     "outcomes": {
+      "双图 合": "derived",
+      "耐损书 合": "derived"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": true
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "MathAtlas": {
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "c2f19afb6ef45a0a82a1d2e21d347581466cef094ac6b0b39af0ef7c36d1f7a6",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "合"
+      },
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      },
+      {
+       "向量": "合"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [
+    {
+     "向量": "合"
+    }
+   ],
+   "witness_conflict": false,
+   "diagnosis": "存在共同赋值，仍须核对引用和前提。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "细分 预算",
+      "耐损书 乙"
+     ],
+     "derived": [
+      "双图 合",
+      "耐损书 合"
+     ],
+     "outcomes": {
+      "双图 合": "derived",
+      "耐损书 合": "derived"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": true
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "AgentAtlas": {
+   "rev": 73,
+   "mode": "joint",
+   "context": "固定相同阶数 n，粗表先分别出现，细表要在一切实现中同时给双八点图和耐损书图。在此只检查见证绑定。",
+   "digest": "c2f19afb6ef45a0a82a1d2e21d347581466cef094ac6b0b39af0ef7c36d1f7a6",
+   "goals": [
+    "双图 ?向量",
+    "耐损书 ?向量"
+   ],
+   "groups": [
+    {
+     "slots": [
+      "向量"
+     ],
+     "type": "表",
+     "candidates": [
+      "甲",
+      "乙",
+      "合"
+     ],
+     "uses": [
+      "双图 ?向量",
+      "耐损书 ?向量"
+     ]
+    }
+   ],
+   "independent": [
+    {
+     "goal": "双图 ?向量",
+     "bindings": [
+      {
+       "向量": "合"
+      },
+      {
+       "向量": "甲"
+      }
+     ]
+    },
+    {
+     "goal": "耐损书 ?向量",
+     "bindings": [
+      {
+       "向量": "乙"
+      },
+      {
+       "向量": "合"
+      }
+     ]
+    }
+   ],
+   "joint_bindings": [
+    {
+     "向量": "合"
+    }
+   ],
+   "witness_conflict": false,
+   "diagnosis": "存在共同赋值，仍须核对引用和前提。",
+   "cyclic": [],
+   "kept": 3,
+   "truncated": false,
+   "candidates": [
+    {
+     "blocked": {},
+     "missing": [],
+     "steps": [
+      {
+       "out": "耐损书 合",
+       "needs": [
+        "耐损书 乙",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "同一细分且禁色取像"
+       ],
+       "conditions": {
+        "耐损书 乙": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      },
+      {
+       "out": "双图 合",
+       "needs": [
+        "双图 甲",
+        "细分 预算"
+       ],
+       "source": "用户条件，待证明",
+       "reference": [
+        "合并编号的逆向提升"
+       ],
+       "conditions": {
+        "双图 甲": "given",
+        "细分 预算": "given"
+       },
+       "state": "derived"
+      }
+     ],
+     "satisfied": [
+      "双图 甲",
+      "细分 预算",
+      "耐损书 乙"
+     ],
+     "derived": [
+      "双图 合",
+      "耐损书 合"
+     ],
+     "outcomes": {
+      "双图 合": "derived",
+      "耐损书 合": "derived"
+     },
+     "binding": {
+      "向量": "合"
+     },
+     "complete": true
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "耐损书 甲"
+     ],
+     "steps": [],
+     "satisfied": [
+      "双图 甲"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 甲": "given",
+      "耐损书 甲": "missing"
+     },
+     "binding": {
+      "向量": "甲"
+     },
+     "complete": false
+    },
+    {
+     "blocked": {},
+     "missing": [
+      "双图 乙"
+     ],
+     "steps": [],
+     "satisfied": [
+      "耐损书 乙"
+     ],
+     "derived": [],
+     "outcomes": {
+      "双图 乙": "missing",
+      "耐损书 乙": "given"
+     },
+     "binding": {
+      "向量": "乙"
+     },
+     "complete": false
+    }
+   ],
+   "counterexamples": [],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  }
+ },
+ "balance": {
+  "scope": {
+   "mode": "linear",
+   "context": "用整数坐标记录相对幂次。取 n/k 的幂指数 X，极小色 a 的指数 Y，计数尺度 d 的指数 Z。识别可同时饱和的费用关系，常数与取整另证。",
+   "names": [
+    "k",
+    "lnk",
+    "X",
+    "Y",
+    "Z"
+   ],
+   "width": 3,
+   "bound": 3,
+   "train": [
+    [
+     6,
+     0,
+     2,
+     4,
+     5
+    ],
+    [
+     12,
+     6,
+     2,
+     10,
+     11
+    ],
+    [
+     18,
+     6,
+     4,
+     14,
+     16
+    ]
+   ],
+   "hold": [
+    [
+     30,
+     12,
+     6,
+     24,
+     27
+    ],
+    [
+     36,
+     0,
+     12,
+     24,
+     30
+    ]
+   ]
+  },
+  "MathModules": {
+   "mode": "linear",
+   "context": "用整数坐标记录相对幂次。取 n/k 的幂指数 X，极小色 a 的指数 Y，计数尺度 d 的指数 Z。识别可同时饱和的费用关系，常数与取整另证。",
+   "digest": "f5207883ee11fa36811ae169f37b82c7ad47d2ab8e9518ed0e667d448dc2db03",
+   "tested": 1145,
+   "rejected": 1138,
+   "removed_on_hold": 0,
+   "kept": 7,
+   "candidates": [
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1,
+      "X": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "lnk": 1,
+      "Y": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "X": -1,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "X": -1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "Y": 1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "lnk": 1,
+      "X": 2,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "X": 1,
+      "Y": 2,
+      "Z": -2
+     },
+     "equals": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "terms": {
+      "k": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "lnk": 1
+     },
+     "set": "train",
+     "index": 1,
+     "witness": [
+      12,
+      6,
+      2,
+      10,
+      11
+     ]
+    },
+    {
+     "terms": {
+      "X": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Y": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Z": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -3
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -2
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "MathAtlas": {
+   "mode": "linear",
+   "context": "用整数坐标记录相对幂次。取 n/k 的幂指数 X，极小色 a 的指数 Y，计数尺度 d 的指数 Z。识别可同时饱和的费用关系，常数与取整另证。",
+   "digest": "f5207883ee11fa36811ae169f37b82c7ad47d2ab8e9518ed0e667d448dc2db03",
+   "tested": 1145,
+   "rejected": 1138,
+   "removed_on_hold": 0,
+   "kept": 7,
+   "candidates": [
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1,
+      "X": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "lnk": 1,
+      "Y": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "X": -1,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "X": -1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "Y": 1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "lnk": 1,
+      "X": 2,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "X": 1,
+      "Y": 2,
+      "Z": -2
+     },
+     "equals": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "terms": {
+      "k": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "lnk": 1
+     },
+     "set": "train",
+     "index": 1,
+     "witness": [
+      12,
+      6,
+      2,
+      10,
+      11
+     ]
+    },
+    {
+     "terms": {
+      "X": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Y": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Z": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -3
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -2
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  },
+  "AgentAtlas": {
+   "rev": 73,
+   "mode": "linear",
+   "context": "用整数坐标记录相对幂次。取 n/k 的幂指数 X，极小色 a 的指数 Y，计数尺度 d 的指数 Z。识别可同时饱和的费用关系，常数与取整另证。",
+   "digest": "f5207883ee11fa36811ae169f37b82c7ad47d2ab8e9518ed0e667d448dc2db03",
+   "tested": 1145,
+   "rejected": 1138,
+   "removed_on_hold": 0,
+   "kept": 7,
+   "candidates": [
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1,
+      "X": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "lnk": 1,
+      "Y": -3
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "X": -1,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 2,
+      "X": -1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "k": 1,
+      "Y": 1,
+      "Z": -2
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "lnk": 1,
+      "X": 2,
+      "Y": -1
+     },
+     "equals": 0
+    },
+    {
+     "terms": {
+      "X": 1,
+      "Y": 2,
+      "Z": -2
+     },
+     "equals": 0
+    }
+   ],
+   "counterexamples": [
+    {
+     "terms": {
+      "k": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "lnk": 1
+     },
+     "set": "train",
+     "index": 1,
+     "witness": [
+      12,
+      6,
+      2,
+      10,
+      11
+     ]
+    },
+    {
+     "terms": {
+      "X": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Y": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "Z": 1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -3
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -2
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "terms": {
+      "k": 1,
+      "lnk": -1
+     },
+     "set": "train",
+     "index": 0,
+     "witness": [
+      6,
+      0,
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "status": "候选，未证明。类型按输入声明核对，形式化和样本外适用性待验。"
+  }
+ }
+}

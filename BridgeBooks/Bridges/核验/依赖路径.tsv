@@ -1,0 +1,25 @@
+from	to	arcs	path
+Rainbow.Dual.exact_order	Rainbow.Dual.column	8	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.Dual.force_seed -> Rainbow.Dual.root_rows -> Rainbow.Dual.column
+Rainbow.Dual.exact_order	Rainbow.Dual.root_rows	7	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.Dual.force_seed -> Rainbow.Dual.root_rows
+Rainbow.Dual.exact_order	Rainbow.Crown.compare	8	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.Dual.force_seed -> Rainbow.Dual.root_rows -> Rainbow.Crown.compare
+Rainbow.Dual.exact_order	Rainbow.no_roots	8	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.Dual.force_seed -> Rainbow.Dual.outside -> Rainbow.no_roots
+Rainbow.Dual.exact_order	Rainbow.ChainRate.parameters	5	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.ChainRate.parameters
+Rainbow.Dual.exact_order	Rainbow.ChainRate.distribute_two	6	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.ChainRate.distribute_two
+Rainbow.Dual.exact_order	Rainbow.Dual.draw	6	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.repeated_stock -> Rainbow.Dual.robust_interval -> Rainbow.Dual.stock_at -> Rainbow.Dual.draw
+Rainbow.Dual.exact_order	Rainbow.Damage.packB	4	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Damage.held -> Rainbow.Damage.packB
+Rainbow.Dual.exact_order	Rainbow.Overlay.twin	3	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Overlay.twin
+Rainbow.Dual.exact_order	Rainbow.Overlay.splice	4	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Dual.together_of_joint -> Rainbow.Overlay.splice
+Rainbow.Dual.exact_order	Rainbow.Damage.held	3	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Damage.held
+Rainbow.Dual.exact_order	Rainbow.Book.bookGrid	3	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Book.bookGrid
+Rainbow.Dual.exact_order	Rainbow.Damage.survive_grid	6	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.lower -> Rainbow.Bridge.of_grid -> Rainbow.Damage.interval -> Rainbow.Damage.local_transfer -> Rainbow.Damage.survive_grid
+Rainbow.Dual.exact_order	Rainbow.Overlay.finish	2	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Overlay.finish
+Rainbow.Dual.exact_order	Rainbow.Crown.Eight.counterexample	2	Rainbow.Dual.exact_order -> Rainbow.Dual.repeated_top -> Rainbow.Crown.Eight.counterexample
+Rainbow.Dual.exact_order	Rainbow.Crown.necessary_realization	4	Rainbow.Dual.exact_order -> Rainbow.Dual.repeated_top -> Rainbow.Crown.Eight.counterexample -> Rainbow.Crown.reject -> Rainbow.Crown.necessary_realization
+Rainbow.Dual.exact_order	Rainbow.ChainRate.plan	5	Rainbow.Dual.exact_order -> Rainbow.Dual.repeated_top -> Rainbow.Crown.Eight.counterexample -> Rainbow.Crown.reject -> Rainbow.Crown.necessary_realization -> Rainbow.ChainRate.plan
+Rainbow.Dual.exact_order	Rainbow.Damage.many_sqrt	3	Rainbow.Dual.exact_order -> Rainbow.Dual.law -> Rainbow.Dual.upper -> Rainbow.Damage.many_sqrt
+Rainbow.Dual.numbered	Rainbow.Dual.exact_order	1	Rainbow.Dual.numbered -> Rainbow.Dual.exact_order
+Rainbow.Dual.numbered	Rainbow.Dual.copies_iff	1	Rainbow.Dual.numbered -> Rainbow.Dual.copies_iff
+Rainbow.Dual.numbered	Rainbow.Dual.adjacency	2	Rainbow.Dual.numbered -> Rainbow.Dual.copies_iff -> Rainbow.Dual.adjacency
+Rainbow.Dual.all_colours	Rainbow.Dual.count_edges	1	Rainbow.Dual.all_colours -> Rainbow.Dual.count_edges
+Rainbow.Dual.all_colours	Rainbow.Dual.bijective	2	Rainbow.Dual.all_colours -> Rainbow.Dual.copies_iff -> Rainbow.Dual.bijective
+Rainbow.Dual.all_colours	Rainbow.Dual.adjacency	2	Rainbow.Dual.all_colours -> Rainbow.Dual.copies_iff -> Rainbow.Dual.adjacency

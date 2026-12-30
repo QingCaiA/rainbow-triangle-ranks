@@ -1,0 +1,8 @@
+PASS 21 vertices / 27 edges. Open forest transversals of D8: [[0, 5]]
+PASS local example. K21, labels 0..32, exact quotas: [10, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Displayed component palettes: [[0, 1, 2, 3, 4, 5, 6, 18, 20, 22], [0, 7, 8, 9, 10, 11, 12, 24, 26, 28], [13, 14, 15, 16, 30, 31, 32]]
+PASS fixed drawing, same exact quotas. Swap (1,3) and (8,13): 26 to 27 distinct colours.
+PASS local cases 881 antecedent 60 one-factor failures [[1, 2, 3, 4], [0, 1, 2, 3], [1, 0, 0, 2], [1, 2, 3, 2]]
+PASS refinement on all positive compositions of 6 of length at most 4: 676 pairs, 173167 realizations
+PASS integer certificate, k=2^2048 + 0 digits(n)= 711 ranges 4 3
+PASS integer certificate, k=2^2048 + 1 digits(n)= 711 ranges 4 3

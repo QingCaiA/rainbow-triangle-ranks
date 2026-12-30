@@ -1,3 +1,17 @@
+## [Rainbow avoidance for disjoint copies of a bridged triangle graph and books](BridgeBooks/README.md)
+
+两份桥接三角形图与三页书不交并的彩虹配额阈值阶
+
+Let D have eight vertices and exactly the edges of triangles 012, 034 and 567 together with edge 05. Let B_t consist of t triangles sharing a common edge with distinct third vertices. Both two disjoint copies of D and their disjoint union with B_3 have threshold of order (k^4/ln k)^(1/3). More generally, for fixed m ≥ 2 and t ≥ 1, the disjoint union of m copies of D and r copies of B_t has threshold of order min{(k^4/ln k)^(1/3), (k³/r)^(1/2)}, uniformly for sufficiently large k and 1 ≤ r ≤ εk for some ε > 0 depending on m and t.
+
+The threshold is the least nonnegative integer N such that for every n ≥ N every labelled nonnegative integer k-vector summing to n choose two can be realized as exact edge-colour counts on the complete graph of order n while avoiding a non-induced copy with all its edges pairwise different in colour, including across components.
+
+Research software and technical report. The verification notes specify the scope of formal proofs, finite checks and written arguments. AI systems assisted with research, drafting and review. This record makes no claim of priority or human peer review.
+
+[Report and source](BridgeBooks/README.md) · [Previous snapshot](https://github.com/QingCaiA/rainbow-triangle-ranks/tree/70cb594f1b5072a38a031e71a19ff4efe3af138e)
+
+---
+
 ## [Rainbow quota thresholds for a loose triangle path and disjoint books](ChainsAndBooks/README.md)
 
 三角形松链与书图点不交并的全局彩虹配额阈值
