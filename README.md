@@ -1,3 +1,19 @@
+# Loose triangle paths and rainbow disjoint unions
+
+[中文](README.zh-CN.md)
+
+Loose triangle paths give infinitely many distinct growth rates for rainbow quota thresholds. The extensions consider mixed targets. A rainbow copy must use distinct edge colours across all components.
+
+| Study | Result and scope |
+| --- | --- |
+| [Paired growth rates](#base-results) | For each fixed integer r ≥ 2, loose paths with 2r and 2r + 1 triangles have the same threshold order. |
+| [Mixed loose paths](MixedChains/README.md) | The mixed formula covers bounded lengths of at least three triangles under the stated budget limits. It excludes a single three-triangle path with no colour exclusions, for every vertex budget. |
+| [A path and a book](ChainsAndBooks/README.md) | The disjoint union of a five-triangle loose path and a three-page book has threshold of order $k^{6/5}$. |
+| [Bridged triangles and books](BridgeBooks/README.md) | Two disjoint copies of the specified eight-vertex graph have threshold of order $(k^4/\ln k)^{1/3}$, both alone and with one additional disjoint three-page book. |
+
+<details>
+<summary>Study notes, verification scope and version history</summary>
+
 ## [Rainbow avoidance for disjoint copies of a bridged triangle graph and books](BridgeBooks/README.md)
 
 两份桥接三角形图与三页书不交并的彩虹配额阈值阶
@@ -34,9 +50,11 @@ This software supplement contains Lean 4.19.0 sources, Chinese mathematical note
 
 [数学报告](MixedChains/研究结论.md) · [Verification](MixedChains/复核与验收.md) · [Previous snapshot](https://github.com/QingCaiA/rainbow-triangle-ranks/tree/ba405479f99763a5127a010591df27fe6e59de1a)
 
----
+</details>
 
-# Infinitely many rainbow quota thresholds
+## Base results
+
+**Infinitely many rainbow quota thresholds**
 
 [中文成果说明](README.zh-CN.md) · [Full proof in Chinese](PAPER.md) · [Claim index](CLAIMS.md) · [Literature comparison](PRIORITY.md) · [Lean log](verification/check.txt)
 
